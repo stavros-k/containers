@@ -48,12 +48,18 @@ systemd-sysusers /usr/lib/sysusers.d/splashtop-streamer.conf
 # names that don't exist here. These are the ones that do and that it dlopens:
 # tray icon (ayatana appindicator), its embedded web UI (webkit2gtk4.1), and
 # the X input/display tools it shells out to.
+#
+# openssl3-libs: SRPortal, the part that captures the screen on Wayland, links
+# against OpenSSL 3 (libcrypto.so.3, libssl.so.3), which the RPM doesn't
+# declare. Fedora 45 moved to OpenSSL 4, so without the compat package SRPortal
+# exits at start: remote input works, but the screen stays black.
 dnf -y install \
   "./$rpm" \
   libayatana-appindicator-gtk3 \
   webkit2gtk4.1 \
   xinput \
-  xrandr
+  xrandr \
+  openssl3-libs
 
 # Move state out of /opt. The shipped openssl configs are static, so they stay
 # in the image and config/ssl links back to them (see the tmpfiles.d file).
