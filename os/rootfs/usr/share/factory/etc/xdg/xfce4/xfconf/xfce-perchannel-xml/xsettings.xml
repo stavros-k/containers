@@ -9,6 +9,9 @@
   the user has saved in ~/.config/xfce4/xfconf/, so changes here reach every
   machine with the next update. Settings not listed stay editable per machine.
   New settings go in with unlocked="root" too.
+  Left out on purpose, so each machine can adjust them for its screen:
+  Xft/DPI, Gtk/FontName and Gtk/MonospaceFontName (font and size), and
+  Gdk/WindowScalingFactor (scaling).
   Keys: https://www.freedesktop.org/wiki/Specifications/XSettingsRegistry
 -->
 
@@ -26,7 +29,6 @@
     <property name="EnableInputFeedbackSounds" type="bool" value="false" unlocked="root"/>
   </property>
   <property name="Xft" type="empty">
-    <property name="DPI" type="int" value="96" unlocked="root"/>
     <property name="Antialias" type="int" value="1" unlocked="root"/>
     <property name="Hinting" type="int" value="-1" unlocked="root"/>
     <property name="HintStyle" type="string" value="hintfull" unlocked="root"/>
@@ -35,8 +37,6 @@
   <property name="Gtk" type="empty">
     <property name="CanChangeAccels" type="bool" value="false" unlocked="root"/>
     <property name="ColorPalette" type="string" value="black:white:gray50:red:purple:blue:light blue:green:yellow:orange:lavender:brown:goldenrod4:dodger blue:pink:light green:gray10:gray30:gray75:gray90" unlocked="root"/>
-    <property name="FontName" type="string" value="Sans 10" unlocked="root"/>
-    <property name="MonospaceFontName" type="string" value="Monospace 10" unlocked="root"/>
     <property name="IconSizes" type="string" value="" unlocked="root"/>
     <property name="KeyThemeName" type="string" value="" unlocked="root"/>
     <property name="MenuImages" type="bool" value="true" unlocked="root"/>
@@ -47,8 +47,5 @@
     <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close" unlocked="root"/>
     <property name="DialogsUseHeader" type="bool" value="false" unlocked="root"/>
     <property name="TitlebarMiddleClick" type="string" value="lower" unlocked="root"/>
-  </property>
-  <property name="Gdk" type="empty">
-    <property name="WindowScalingFactor" type="int" value="1" unlocked="root"/>
   </property>
 </channel>
