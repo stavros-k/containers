@@ -5,23 +5,25 @@
 # Each target ends with bootc's lint, so it checks what that image ships.
 FROM quay.io/fedora/fedora-bootc:45 AS base
 
-# packages.sh + the third-party repo files are bind-mounted (not copied), so
-# neither lands in the final image and there's no cleanup. Mounted narrowly
-# (only this step's inputs) so editing other build scripts doesn't invalidate
-# this expensive layer's cache.
-#
-# Each extra .repo goes straight to the path dnf already reads, one mount per
-# file, so packages.sh needs no reposdir override and keeps finding the base
-# repos wherever the distro moves them. Mounting the whole directory would
-# instead shadow /etc/yum.repos.d and hide those base repos.
-#
-# build/lib/ holds helpers the scripts source. This step mounts only dnf.sh, so
-# editing the install helpers doesn't rerun the package install.
+# Packages, in two steps so changing an app doesn't rebuild (and re-ship) the
+# desktop: the desktop itself, then the apps on top. The scripts and the repo
+# files are bind-mounted (not copied), so none of them lands in the image.
+# Mounted narrowly (only each step's inputs) so editing other build scripts
+# doesn't invalidate these expensive layers' cache. build/lib/dnf.sh holds the
+# shared install/cleanup and the packages kept out of both.
 RUN \
-  --mount=type=bind,source=build/packages.sh,target=/tmp/packages.sh \
+  --mount=type=bind,source=build/packages/desktop.sh,target=/tmp/desktop.sh \
+  --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
+  bash /tmp/desktop.sh
+
+# Each extra .repo goes straight to the path dnf already reads, one mount per
+# file; mounting the whole directory would shadow /etc/yum.repos.d and hide the
+# base repos.
+RUN \
+  --mount=type=bind,source=build/packages/apps.sh,target=/tmp/apps.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
   --mount=type=bind,source=build/repos/ghostty.repo,target=/etc/yum.repos.d/ghostty.repo \
-  bash /tmp/packages.sh
+  bash /tmp/apps.sh
 
 # programs: pinned upstream releases (not in any repo), one install script and
 # one step each, so bumping one rebuilds only its own step and the ones after

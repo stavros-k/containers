@@ -2,6 +2,35 @@
 # dnf helpers for the build scripts. Sourced, not run (see Containerfile for
 # where it's mounted).
 
+# Packages kept out of the image, whichever step would pull them in. Meant for
+# weak deps the stack drags in that a kiosk never wants; excluding something a
+# listed package hard-requires fails the install, which is the signal to drop
+# it here instead.
+dnf_excludes=(
+  plasma-welcome  # first-run wizard popped on login (started by its own kded module)
+  ibus            # input methods for CJK and similar scripts (~150 MB), recommended by plasma-desktop
+  qt6-qtwebengine # a second Chromium engine (~280 MB), only for KDE Online Accounts (kaccounts-providers)
+)
+
+# dnf_install PKG...: install packages (minus the excludes above), then clean up
+# after dnf in the same step.
+#
+# No reposdir override: extra .repo files are bind-mounted straight into
+# /etc/yum.repos.d, so dnf picks them up via its own defaults and keeps finding
+# the base repos wherever the distro puts them. (Pointing reposdir at an
+# explicit list used to work, but Fedora 46 moved the base repos to
+# /usr/share/dnf5/repos.d and the override silently hid every one of them.)
+# dnf auto-imports each repo's declared gpgkey under `-y`.
+dnf_install() {
+  dnf -y install "${dnf_excludes[@]/#/--exclude=}" "$@"
+  dnf_clean
+  # /run is runtime-only too, but best-effort: the builder keeps its own
+  # resolv.conf mounted under /run/systemd, which can't be removed and isn't
+  # committed to the layer anyway.
+  # shellcheck disable=SC2114 # deliberate: build-time leftovers only
+  rm -rf /run/* 2>/dev/null || true
+}
+
 # Remove what a dnf run leaves behind. Call it at the end of every build step
 # that runs dnf: each RUN is its own layer, and deleting files in a later step
 # only hides them, they still ship in the layer that made them. The empty dirs
