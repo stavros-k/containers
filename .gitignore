@@ -1,2 +1,3 @@
 docker-compose.yaml
 apps/jenkins/test
+os/secrets/

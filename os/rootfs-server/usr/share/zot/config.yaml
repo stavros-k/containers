@@ -1,0 +1,50 @@
+# Zot config for the store image cache (see zot.container). Zot reads only this
+# file, no environment variables.
+distSpecVersion: 1.1.1
+
+storage:
+  rootDirectory: /var/lib/registry
+  dedupe: true
+  # Delete layers no image uses any more, once a day.
+  gc: true
+  gcDelay: 1h
+  gcInterval: 24h
+  retention:
+    delay: 24h
+    policies:
+      # A cache only needs what kiosks are on now and the next update; older
+      # images are dropped and come back from the registry if asked for again.
+      - repositories: ["**"]
+        deleteUntagged: true
+        keepTags:
+          - mostRecentlyPushedCount: 3
+
+http:
+  address: 0.0.0.0
+  port: 5000
+  # No logins: the cache is only reachable on the store's LAN, and only the
+  # registry it caches needs one. Anyone may pull; nobody may push or delete
+  # (filling the cache is Zot's own job).
+  accessControl:
+    repositories:
+      "**":
+        anonymousPolicy: [read]
+
+log:
+  level: info
+
+extensions:
+  sync:
+    enable: true
+    # This server's own account at the registry.
+    credentialsFile: /etc/zot/secrets/upstream.json
+    registries:
+      # Pull-through cache: on every request for a tag, ask the registry what it
+      # points to now (so a kiosk never gets an outdated tag), and download
+      # only what's missing, once, however many kiosks ask at the same time.
+      # Without internet, kiosks get the copy already here.
+      - urls: ["https://registry.example.com"] # placeholder
+        onDemand: true
+        tlsVerify: true
+        content:
+          - prefix: fedora-custom/**

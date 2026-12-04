@@ -3,7 +3,14 @@
   // plain text by default.
   "files.associations": {
     "**/etc/xdg/kdeglobals": "ini",
-    "**/etc/xdg/*rc": "ini"
+    "**/etc/xdg/*rc": "ini",
+    // Kickstart has no VS Code language; its %pre/%post sections are shell,
+    // so shell highlighting fits best.
+    "*.ks": "shellscript"
+  },
+  // ...but kickstart commands aren't shell, so keep shellcheck off them.
+  "shellcheck.ignorePatterns": {
+    "**/*.ks": true
   },
   // Follow the "# shellcheck source=" lines in os/build (same as
   // os/build/.shellcheckrc, for when the extension doesn't pick that up).

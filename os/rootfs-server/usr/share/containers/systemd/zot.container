@@ -1,0 +1,32 @@
+# The store's image cache: Zot as a pull-through cache of the image registry,
+# so the kiosks of a store download each update from the internet once.
+# Kiosks pull from it on :5000 (see their registries.conf.d mirror config).
+#
+# Config: /usr/share/zot/config.yaml. Anyone on the LAN may pull, nobody may
+# push. The cache's own login at the registry comes from CI at build time, in
+# /usr/lib/zot/secrets. The cache itself lives in /var/lib/zot and survives
+# image updates; it can be deleted at any time and refills on demand.
+#
+# The Zot image is pulled from ghcr.io on first start, then kept locally.
+[Unit]
+Description=Store image cache (Zot)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+# renovate: datasource=docker depName=ghcr.io/project-zot/zot-linux-amd64
+Image=ghcr.io/project-zot/zot-linux-amd64:v2.1.23
+ContainerName=zot
+PublishPort=5000:5000
+Volume=/var/lib/zot:/var/lib/registry:Z
+Volume=/usr/share/zot/config.yaml:/etc/zot/config.yaml:ro
+Volume=/usr/lib/zot/secrets:/etc/zot/secrets:ro
+# the image would otherwise look for its default /etc/zot/config.json
+Exec=serve /etc/zot/config.yaml
+
+[Service]
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
