@@ -39,6 +39,8 @@ pkgs=(
 # the install, which is the signal to drop it here instead.
 excludes=(
   plasma-welcome        # first-run wizard popped on login (started by its own kded module)
+  ibus                  # input methods for CJK and similar scripts (~150 MB), recommended by plasma-desktop
+  qt6-qtwebengine       # a second Chromium engine (~280 MB), only for KDE Online Accounts (kaccounts-providers)
 )
 
 dnf -y install "${excludes[@]/#/--exclude=}" "${pkgs[@]}"
