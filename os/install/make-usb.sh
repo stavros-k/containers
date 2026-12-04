@@ -6,7 +6,7 @@
 #
 #   make-usb.sh kiosk|server <output.iso>
 #
-# The machine installs registry.it-escape.gr/fedora-custom/<kiosk|server>:stable
+# The machine installs registry.it-escape.gr/fedora-custom/cube-<kiosk|server>:stable
 # and then follows it for updates.
 #
 # Needs in os/secrets/ (not in git, same folder the image build uses):
@@ -28,7 +28,7 @@ case $variant in
   kiosk | server) ;;
   *) echo "make-usb.sh: first argument must be kiosk or server, not '$variant'" >&2; exit 1 ;;
 esac
-image=registry.it-escape.gr/fedora-custom/$variant:stable
+image=registry.it-escape.gr/fedora-custom/cube-$variant:stable
 docker=${DOCKER:-docker}
 here=$(cd "$(dirname "$0")" && pwd)
 os=$(dirname "$here")
