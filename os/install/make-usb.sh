@@ -72,4 +72,5 @@ curl -fsSL --retry 3 -o "$work/$checksum" "$base/$checksum"
   '
 
 mv "$work/out.iso" "$out"
+chmod 0600 "$out" # it holds the login and the Splashtop code
 echo "make-usb.sh: wrote $out ($image)"

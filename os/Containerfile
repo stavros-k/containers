@@ -5,12 +5,18 @@
 # Each target ends with bootc's lint, so it checks what that image ships.
 FROM quay.io/fedora/fedora-bootc:45 AS base
 
-# Packages, in two steps so changing an app doesn't rebuild (and re-ship) the
-# desktop: the desktop itself, then the apps on top. The scripts and the repo
+# Packages, in three steps so changing one part doesn't rebuild (and re-ship)
+# the others: GPU drivers, the desktop, then the apps on top. Drivers go first
+# because the desktop pulls Mesa in itself. The scripts and the repo
 # files are bind-mounted (not copied), so none of them lands in the image.
 # Mounted narrowly (only each step's inputs) so editing other build scripts
 # doesn't invalidate these expensive layers' cache. build/lib/dnf.sh holds the
 # shared install/cleanup and the packages kept out of both.
+RUN \
+  --mount=type=bind,source=build/packages/drivers.sh,target=/tmp/drivers.sh \
+  --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
+  bash /tmp/drivers.sh
+
 RUN \
   --mount=type=bind,source=build/packages/desktop.sh,target=/tmp/desktop.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \

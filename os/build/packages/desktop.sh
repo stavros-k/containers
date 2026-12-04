@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Packages for the desktop: display manager, Plasma on X11, network, GPU
-# drivers, audio. The apps (browser, file manager, terminal) are their own
-# step (apps.sh), so changing them doesn't rebuild this big layer.
+# Packages for the desktop: display manager, Plasma on X11, network, audio.
+# GPU drivers come before it (drivers.sh), the apps (browser, file manager,
+# terminal) after it (apps.sh), each their own layer.
 set -euxo pipefail
 # shellcheck source=../lib/dnf.sh
 source /tmp/lib/dnf.sh
@@ -13,8 +13,6 @@ pkgs=(
   plasma-nm             # network/Wi-Fi applet + settings (KDE NetworkManager UI)
   xorg-x11-server-Xorg  # the X server
   NetworkManager-wifi   # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
-  mesa-dri-drivers      # GPU drivers (OpenGL)
-  mesa-vulkan-drivers   # Vulkan drivers: Zed renders via Vulkan, won't start without one
   unclutter-xfixes      # hides the mouse cursor on inactivity/touch (X11)
   openssh-server        # remote access
 
