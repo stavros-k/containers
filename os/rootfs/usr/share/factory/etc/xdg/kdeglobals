@@ -1,5 +1,13 @@
 [General]
 TerminalApplication[$i]=ghostty
+# Dark colours. LookAndFeelPackage below only records the chosen global theme;
+# Plasma writes its colours and icons only when a theme is applied (System
+# Settings), which never happens here, so they're set directly. Values from
+# the theme's own defaults (look-and-feel/org.kde.breezedark.desktop).
+ColorScheme[$i]=BreezeDark
+
+[Icons]
+Theme[$i]=breeze-dark
 
 [KDE]
 LookAndFeelPackage[$i]=org.kde.breezedark.desktop

@@ -15,6 +15,9 @@ keyboard us
 timezone Europe/Athens --utc
 network --bootproto=dhcp --device=link --activate
 rootpw --lock
+# Boot into the desktop. Without this, a text-mode install sets the default
+# target to multi-user (text console), overriding the image's own setting.
+xconfig --startxonboot
 
 # The image and the disk layout: written by %pre.
 %include /tmp/image.ks
@@ -55,14 +58,22 @@ part / --grow --fstype=xfs
 EOF
 %end
 
-# Outside the installed system (--nochroot), so it can still read the ISO; the
-# installed system is at /mnt/sysimage.
+# Outside the installed system (--nochroot), so it can still read the ISO.
+# /mnt/sysimage is the disk's raw root, not the installed system: that system's
+# /etc is in its deployment, /mnt/sysimage/ostree/deploy/<os>/deploy/<id>.0/etc.
 %post --nochroot --erroronfail
 set -eu # see %pre
+set -- /mnt/sysimage/ostree/deploy/*/deploy/*.0/etc
+if [ $# -ne 1 ] || [ ! -d "$1" ]; then
+  echo "kickstart: expected one deployment, found: $*" >&2
+  exit 1
+fi
+etc=$1
+
 # One-time code for the first-boot Splashtop deploy, in this machine's /etc
 # only. splashtop-deploy.service deletes it once the machine is registered.
-mkdir -p /mnt/sysimage/etc/kiosk
-chmod 0700 /mnt/sysimage/etc/kiosk
-cp /run/install/repo/kiosk/splashtop-deploy-code /mnt/sysimage/etc/kiosk/
-chmod 0600 /mnt/sysimage/etc/kiosk/splashtop-deploy-code
+mkdir -p "$etc/kiosk"
+chmod 0700 "$etc/kiosk"
+cp /run/install/repo/kiosk/splashtop-deploy-code "$etc/kiosk/"
+chmod 0600 "$etc/kiosk/splashtop-deploy-code"
 %end

@@ -9,11 +9,9 @@ source /tmp/lib/dnf.sh
 pkgs=(
   sddm                  # display manager
   plasma-desktop        # Plasma shell + settings (pulls plasma-workspace, kwin)
-  plasma-workspace-x11  # the Plasma (X11) session + startplasma-x11
   plasma-nm             # network/Wi-Fi applet + settings (KDE NetworkManager UI)
-  xorg-x11-server-Xorg  # the X server
   NetworkManager-wifi   # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
-  unclutter-xfixes      # hides the mouse cursor on inactivity/touch (X11)
+  unclutter-xfixes      # hides the mouse cursor on inactivity/touch; X11 only, so a no-op under Wayland for now
   openssh-server        # remote access
 
   # Audio and Bluetooth: the kiosk apps play sound. Plasma only recommends

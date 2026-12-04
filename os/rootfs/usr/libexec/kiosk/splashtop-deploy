@@ -16,5 +16,10 @@ if grep -q '^CloudTeamCode=' "$conf" 2>/dev/null; then
 fi
 
 # 3. register. If it fails, set -e exits here and the code stays for the retry.
-splashtop-streamer deploy "$(cat "$code_file")"
+code=$(cat "$code_file")
+splashtop-streamer deploy "$code"
+
+# Splashtop writes the code in plain text into its own (world-readable) log;
+# blank it there too, or deleting the file below would leave it on disk.
+find /var/lib/splashtop-streamer/log -type f -name '*.log' -exec sed -i "s/$code/<deploy code>/g" {} +
 rm -f "$code_file"
