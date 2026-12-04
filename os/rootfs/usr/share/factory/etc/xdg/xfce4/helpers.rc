@@ -1,0 +1,7 @@
+# Xfce's Preferred Applications: what the panel's Terminal, Browser and File
+# Manager launchers (and "Open Terminal Here" and the like) start. Replaces
+# Xfce's own /etc/xdg/xfce4/helpers.rc. Values are helper names, from
+# /usr/share/xfce4/helpers/*.desktop (X-XFCE-Binaries); ghostty's is ours.
+WebBrowser=chromium
+TerminalEmulator=ghostty
+FileManager=thunar

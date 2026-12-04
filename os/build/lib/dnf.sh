@@ -7,9 +7,11 @@
 # listed package hard-requires fails the install, which is the signal to drop
 # it here instead.
 dnf_excludes=(
-  plasma-welcome  # first-run wizard popped on login (started by its own kded module)
-  ibus            # input methods for CJK and similar scripts (~150 MB), recommended by plasma-desktop
-  qt6-qtwebengine # a second Chromium engine (~280 MB), only for KDE Online Accounts (kaccounts-providers)
+  xfce4-screensaver   # blanks and locks the screen when idle; a kiosk does neither
+  xfce4-power-manager # would set display, power keys and sleep a second time (see
+                      # desktop.sh). Nothing pulls it in today; excluded so a future
+                      # dependency can't bring it back and blank the screens
+  ibus                # input methods for CJK and similar scripts (~150 MB)
 )
 
 # dnf_install PKG...: install packages (minus the excludes above), then clean up

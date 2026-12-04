@@ -12,7 +12,7 @@ systemctl enable \
 
 # The boot target (graphical) is set by a generator, not here:
 # /usr/lib/systemd/system-generators/kiosk-graphical-target (see there).
-# SDDM then autologins the kiosk user into Plasma.
+# SDDM then autologins the kiosk user into Xfce.
 
 # The session SDDM autologins into must exist: a Plasma update once dropped the
 # X11 session without any error, and the kiosk then booted to a text login.

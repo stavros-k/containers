@@ -1,7 +1,8 @@
 # Two images from one file, both full desktops, built on a shared base:
-#   kiosk   docker build --target kiosk .
-#   server  docker build --target server .   (the store server: also runs the
-#                                             store's image cache)
+#   kiosk
+#   server  the store server: also runs the store's image cache
+# Built with ./build-image.sh kiosk|server|all [--push], which also sets the
+# version labels (see the cube stage).
 # Each target ends with bootc's lint, so it checks what that image ships.
 FROM quay.io/fedora/fedora-bootc:45 AS base
 
@@ -104,18 +105,47 @@ RUN \
   --mount=type=bind,source=build/configure/var.sh,target=/tmp/var.sh \
   bash /tmp/var.sh
 
+# Cube branding, shared by both images: the wallpaper (and later other media),
+# from rootfs-cube/, on the neutral base.
+FROM base AS cube
+
+COPY rootfs-cube/ /
+
+RUN \
+  --mount=type=bind,source=build/configure/wallpaper.sh,target=/tmp/wallpaper.sh \
+  bash /tmp/wallpaper.sh
+
+# Standard image labels (OCI), filled in by build-image.sh from git. The version
+# is what `bootc status` shows on each machine, so it says which build a kiosk
+# runs: <Fedora major>.<build date>.<commit>, e.g. 45.20261204.1a2b3c4, with
+# -dirty when built from uncommitted changes. Without the script, "dev". Here,
+# near the end, because they change on every build: every step after them
+# reruns, and only the targets' quick last steps are after them.
+ARG VERSION=dev
+ARG REVISION=unknown
+ARG CREATED=
+ARG SOURCE=
+LABEL org.opencontainers.image.version="$VERSION" \
+  org.opencontainers.image.revision="$REVISION" \
+  org.opencontainers.image.created="$CREATED" \
+  org.opencontainers.image.source="$SOURCE"
+
 # bootc's own checks on the finished image run last in each target, so they
 # see what ships. Warnings fail the build too: one left standing teaches
 # everyone to skip past the lint output.
 
 # The kiosk.
-FROM base AS kiosk
+FROM cube AS kiosk
+
+LABEL org.opencontainers.image.title="cube-kiosk"
 
 RUN bootc container lint --fatal-warnings --no-truncate
 
 # The store server: also runs the store's pull-through cache, so the kiosks of
 # a store download each update from the internet once.
-FROM base AS server
+FROM cube AS server
+
+LABEL org.opencontainers.image.title="cube-server"
 
 # The cache: Zot as a Podman quadlet, its config and its storage dir.
 COPY rootfs-server/ /
@@ -125,6 +155,6 @@ COPY rootfs-server/ /
 # and split it at the first ":".
 RUN install -d /usr/lib/zot/secrets && umask 077 && \
   jq '.auths | map_values(.auth | @base64d | index(":") as $i | {username: .[:$i], password: .[$i+1:]})' \
-    /usr/lib/ostree/auth.json > /usr/lib/zot/secrets/upstream.json
+  /usr/lib/ostree/auth.json > /usr/lib/zot/secrets/upstream.json
 
 RUN bootc container lint --fatal-warnings --no-truncate

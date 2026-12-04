@@ -1,0 +1,12 @@
+# Lets Xfce use Ghostty as its terminal (helpers.rc TerminalEmulator=ghostty).
+# Ghostty doesn't ship one; format as the helpers that come with Xfce (exo).
+[Desktop Entry]
+Version=1.0
+Icon=com.mitchellh.ghostty
+Type=X-XFCE-Helper
+Name=Ghostty
+StartupNotify=true
+X-XFCE-Binaries=ghostty;
+X-XFCE-Category=TerminalEmulator
+X-XFCE-Commands=%B;
+X-XFCE-CommandsWithParameter=%B -e %s;

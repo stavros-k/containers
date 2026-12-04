@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The panel: one taskbar along the bottom. Shipped as a system default so the
+  panel starts with it; without one, its first start asks the user to choose
+  between Xfce's default layout and an empty panel. Not locked: changeable per
+  user (right-click > Panel).
+
+  Panel position, p=N: where it snaps (xfce4-panel 4.20.8 source,
+  panel/panel-window.c, enum _SnapPosition):
+    0 none  1 right  2 top right  3 right center  4 bottom right  5 left
+    6 top left  7 left center  8 bottom left  9 top center  10 bottom center
+    11 top  12 bottom
+  With length 100 (percent of the screen), 8 is a full-width bottom bar.
+
+  Plugins, left to right: app menu (Whisker, searchable), launchers for the
+  preferred terminal, file manager and browser (/etc/xdg/xfce4/helpers.rc),
+  the window list, the tray (network, Bluetooth and other apps' icons), volume,
+  clock, and the user menu (log out, restart, shut down). No workspace
+  switcher: there's one workspace (xfwm4.xml).
+-->
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=8;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="34"/>
+      <property name="icon-size" type="uint" value="0"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+        <value type="int" value="10"/>
+        <value type="int" value="11"/>
+        <value type="int" value="12"/>
+        <value type="int" value="13"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="whiskermenu"/>
+    <property name="plugin-2" type="string" value="separator"/>
+    <property name="plugin-3" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-terminal-emulator.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-4" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-file-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-5" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-web-browser.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-6" type="string" value="separator"/>
+    <property name="plugin-7" type="string" value="tasklist">
+      <property name="grouping" type="uint" value="1"/>
+    </property>
+    <property name="plugin-8" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-9" type="string" value="systray">
+      <property name="square-icons" type="bool" value="true"/>
+    </property>
+    <property name="plugin-10" type="string" value="pulseaudio"/>
+    <property name="plugin-11" type="string" value="clock"/>
+    <property name="plugin-12" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-13" type="string" value="actions"/>
+  </property>
+</channel>

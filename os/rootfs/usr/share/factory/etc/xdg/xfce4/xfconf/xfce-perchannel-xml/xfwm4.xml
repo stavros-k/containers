@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Window manager (xfwm4): only what differs from its built-in defaults. Not
+  locked. Keys and defaults: /usr/share/xfwm4/defaults (from the xfwm4 package).
+-->
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <!-- Window borders to match the dark GTK theme (greybird-xfwm4-theme). -->
+    <property name="theme" type="string" value="Greybird-dark"/>
+    <!-- One workspace (default 4): nothing to switch between on a kiosk. -->
+    <property name="workspace_count" type="int" value="1"/>
+  </property>
+</channel>
