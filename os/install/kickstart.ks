@@ -53,12 +53,13 @@ clearpart --all --initlabel --disklabel=gpt
 reqpart --add-boot
 part / --grow --fstype=xfs
 EOF
+
 %end
 
 # Outside the installed system (--nochroot), so it can still read the ISO.
 # /mnt/sysimage is the disk's raw root, not the installed system: that system's
 # /etc is in its deployment, /mnt/sysimage/ostree/deploy/<os>/deploy/<id>.0/etc.
-%post --nochroot --erroronfail
+%post --nochroot --erroronfail --interpreter=/bin/bash
 set -eu # see %pre
 set -- /mnt/sysimage/ostree/deploy/*/deploy/*.0/etc
 if [ $# -ne 1 ] || [ ! -d "$1" ]; then
@@ -73,4 +74,40 @@ mkdir -p "$etc/kiosk"
 chmod 0700 "$etc/kiosk"
 cp /run/install/repo/kiosk/splashtop-deploy-code "$etc/kiosk/"
 chmod 0600 "$etc/kiosk/splashtop-deploy-code"
+
+# Undo what the installer writes on its own, so the image alone decides these:
+# each file goes back to the image's version (an ostree deployment keeps the
+# image's /etc in usr/etc), or is removed where the image has none.
+# Kept: fstab (mounts / and /boot), machine-id and the SSH host keys.
+reset=(
+  # Empty, so the machine would be "fedora". The image's is kiosk-????????
+  # (server-???????? on the store server): systemd fills each ? with a hex
+  # digit from the machine-id, a fixed name per machine. The RMM renames it
+  # later (hostnamectl), a local change that stays.
+  hostname
+  # multi-user (text mode). The image boots graphical anyway, via
+  # /usr/lib/systemd/system-generators/kiosk-graphical-target (which wins over
+  # /etc); removed so /etc doesn't say otherwise.
+  systemd/system/default.target
+  # From the lang and keyboard commands above, which the installer requires;
+  # the image's defaults are the same.
+  locale.conf
+  vconsole.conf
+  X11/xorg.conf.d/00-keyboard.conf
+  # Installer leftovers.
+  sysconfig/anaconda
+  crypttab
+)
+image_etc=${etc%/etc}/usr/etc
+for f in "${reset[@]}"; do
+  if [ -e "$image_etc/$f" ]; then
+    cp -a "$image_etc/$f" "$etc/$f"
+  else
+    rm -f "$etc/$f"
+  fi
+done
+
+# A DHCP profile tied to the install's network card name; NetworkManager does
+# DHCP on every card by default.
+rm -f "$etc"/NetworkManager/system-connections/*.nmconnection
 %end
