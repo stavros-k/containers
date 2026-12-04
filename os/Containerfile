@@ -1,4 +1,9 @@
-FROM quay.io/fedora/fedora-bootc:45
+# Two images from one file, both full desktops, built on a shared base:
+#   kiosk   docker build --target kiosk .
+#   server  docker build --target server .   (the store server: also runs the
+#                                             store's image cache)
+# Each target ends with bootc's lint, so it checks what that image ships.
+FROM quay.io/fedora/fedora-bootc:45 AS base
 
 # packages.sh + the third-party repo files are bind-mounted (not copied), so
 # neither lands in the final image and there's no cleanup. Mounted narrowly
@@ -82,7 +87,17 @@ RUN \
   --mount=type=bind,source=build/configure/var.sh,target=/tmp/var.sh \
   bash /tmp/var.sh
 
-# bootc's own checks on the finished image; last, so it sees what ships.
-# Warnings fail the build too: one left standing teaches everyone to skip
-# past the lint output.
+# bootc's own checks on the finished image run last in each target, so they
+# see what ships. Warnings fail the build too: one left standing teaches
+# everyone to skip past the lint output.
+
+# The kiosk.
+FROM base AS kiosk
+
+RUN bootc container lint --fatal-warnings --no-truncate
+
+# The store server: also runs the store's pull-through cache, so the kiosks of
+# a store download each update from the internet once.
+FROM base AS server
+
 RUN bootc container lint --fatal-warnings --no-truncate
