@@ -1,0 +1,8 @@
+# Hide the mouse cursor after a few seconds without movement: KWin's built-in
+# "Hide Cursor" effect (unclutter's job under X11, which doesn't work on
+# Wayland). Touch input hides the cursor on its own under Wayland.
+[Plugins]
+hidecursorEnabled[$i]=true
+
+[Effect-hidecursor]
+InactivityDuration[$i]=3

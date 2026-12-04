@@ -15,9 +15,6 @@ keyboard us
 timezone Europe/Athens --utc
 network --bootproto=dhcp --device=link --activate
 rootpw --lock
-# Boot into the desktop. Without this, a text-mode install sets the default
-# target to multi-user (text console), overriding the image's own setting.
-xconfig --startxonboot
 
 # The image and the disk layout: written by %pre.
 %include /tmp/image.ks

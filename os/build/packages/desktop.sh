@@ -11,7 +11,6 @@ pkgs=(
   plasma-desktop        # Plasma shell + settings (pulls plasma-workspace, kwin)
   plasma-nm             # network/Wi-Fi applet + settings (KDE NetworkManager UI)
   NetworkManager-wifi   # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
-  unclutter-xfixes      # hides the mouse cursor on inactivity/touch; X11 only, so a no-op under Wayland for now
   openssh-server        # remote access
 
   # Audio and Bluetooth: the kiosk apps play sound. Plasma only recommends

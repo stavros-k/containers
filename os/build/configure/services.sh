@@ -10,8 +10,9 @@ systemctl enable \
   bootc-fetch-apply-updates.timer \
   splashtop-deploy.service
 
-# boot to the graphical target; SDDM autologins the kiosk user into Plasma
-systemctl set-default graphical.target
+# The boot target (graphical) is set by a generator, not here:
+# /usr/lib/systemd/system-generators/kiosk-graphical-target (see there).
+# SDDM then autologins the kiosk user into Plasma.
 
 # The session SDDM autologins into must exist: a Plasma update once dropped the
 # X11 session without any error, and the kiosk then booted to a text login.

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Always boot to the desktop, whatever /etc/systemd/system/default.target says:
+# an installer (Anaconda sets multi-user for text-mode installs) or a manual
+# `systemctl set-default` can change that, and /etc is machine-local, so the
+# image couldn't put it back. Units in a generator's "early" directory ($2)
+# take precedence over /etc, and generators run before systemd picks the boot
+# target, so this holds from the very first boot.
+#
+# A one-off `systemd.unit=…` on the kernel command line (e.g. at the GRUB menu)
+# still wins, for debugging in text mode.
+ln -sf /usr/lib/systemd/system/graphical.target "$2/default.target"
