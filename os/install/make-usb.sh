@@ -6,6 +6,9 @@
 #
 #   make-usb.sh kiosk|server <output.iso>
 #
+# The machine installs registry.it-escape.gr/fedora-custom/<kiosk|server>:stable
+# and then follows it for updates.
+#
 # Needs in os/secrets/ (not in git, same folder the image build uses):
 #   auth.json              the registry login
 #   splashtop-deploy-code  the one-time Splashtop deploy code
@@ -19,16 +22,17 @@
 # Fedora installer download (about 1.3 GB) is kept in ~/.cache/kiosk-usb.
 set -euo pipefail
 
-image=${1:?usage: make-usb.sh kiosk|server <output.iso>}
+variant=${1:?usage: make-usb.sh kiosk|server <output.iso>}
 out=${2:?usage: make-usb.sh kiosk|server <output.iso>}
+case $variant in
+  kiosk | server) ;;
+  *) echo "make-usb.sh: first argument must be kiosk or server, not '$variant'" >&2; exit 1 ;;
+esac
+image=registry.it-escape.gr/fedora-custom/$variant:stable
 docker=${DOCKER:-docker}
 here=$(cd "$(dirname "$0")" && pwd)
 os=$(dirname "$here")
 
-case $image in
-  kiosk | server) ;;
-  *) echo "make-usb.sh: image must be kiosk or server, not '$image'" >&2; exit 1 ;;
-esac
 
 # Fedora's network installer, checked against Fedora's checksum file.
 release=45

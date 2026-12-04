@@ -1,8 +1,9 @@
 # Kickstart: answers every installer question, so a PC installs unattended and
 # reboots into the kiosk or store-server image. Used as is: what differs per
-# ISO (kiosk or server, the login, the Splashtop code) comes as plain files in
+# ISO (the image, the login, the Splashtop code) comes as plain files in
 # a kiosk/ folder on the installer ISO, which make-usb.sh puts there:
-#   kiosk/image                  kiosk or server
+#   kiosk/image                  the image to install, e.g.
+#                                registry.it-escape.gr/fedora-custom/kiosk:stable
 #   kiosk/auth.json              the registry login (os/secrets/auth.json)
 #   kiosk/splashtop-deploy-code  the one-time Splashtop deploy code
 #   kiosk/50-kiosk-image.conf    the image's own mirror list
@@ -24,9 +25,8 @@ reboot
 %pre --erroronfail
 files=/run/install/repo/kiosk
 
-# The image to install (kiosk or server), under the name the machine follows
-# for updates. registry.example.com is a placeholder for the registry.
-echo "ostreecontainer --url=registry.example.com/fedora-custom/$(cat "$files/image"):stable" > /tmp/image.ks
+# The image to install, under the name the machine follows for updates.
+echo "ostreecontainer --url=$(cat "$files/image")" > /tmp/image.ks
 
 # Where to download it from, and the login: the installer is its own temporary
 # system, so it gets the same files the image has.

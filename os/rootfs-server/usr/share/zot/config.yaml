@@ -43,7 +43,7 @@ extensions:
       # points to now (so a kiosk never gets an outdated tag), and download
       # only what's missing, once, however many kiosks ask at the same time.
       # Without internet, kiosks get the copy already here.
-      - urls: ["https://registry.example.com"] # placeholder
+      - urls: ["https://registry.it-escape.gr"]
         onDemand: true
         tlsVerify: true
         content:

@@ -86,7 +86,7 @@ RUN \
 # for reading on their LAN. Not in git: CI writes secrets/auth.json before
 # building, the standard container login file (what `podman login --authfile`
 # writes):
-#   { "auths": { "registry.example.com": { "auth": "<base64 of user:password>" } } }
+#   { "auths": { "registry.it-escape.gr": { "auth": "<base64 of user:password>" } } }
 # Copied, so a changed login rebuilds from here; a missing one fails the build.
 COPY --chmod=0600 secrets/auth.json /usr/lib/ostree/auth.json
 
