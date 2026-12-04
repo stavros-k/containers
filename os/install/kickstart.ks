@@ -23,6 +23,10 @@ rootpw --lock
 reboot
 
 %pre --erroronfail
+# Stop at the first failing command: --erroronfail only looks at the script's
+# exit code, so without this a failed line goes unnoticed. The installer is a
+# trimmed system (no `install`, for one): stick to cp, mkdir, chmod and such.
+set -eu
 files=/run/install/repo/kiosk
 
 # The image to install, under the name the machine follows for updates.
@@ -30,8 +34,10 @@ echo "ostreecontainer --url=$(cat "$files/image")" > /tmp/image.ks
 
 # Where to download it from, and the login: the installer is its own temporary
 # system, so it gets the same files the image has.
-install -D -m 0644 "$files/50-kiosk-image.conf" /etc/containers/registries.conf.d/50-kiosk-image.conf
-install -D -m 0600 "$files/auth.json" /etc/ostree/auth.json
+mkdir -p /etc/containers/registries.conf.d /etc/ostree
+cp "$files/50-kiosk-image.conf" /etc/containers/registries.conf.d/
+cp "$files/auth.json" /etc/ostree/auth.json
+chmod 0600 /etc/ostree/auth.json
 
 # Install to the first internal disk (sda, nvme0n1, …): a whole disk, not
 # removable, not on USB, so the boot stick is never picked. Wiped completely.
@@ -52,7 +58,11 @@ EOF
 # Outside the installed system (--nochroot), so it can still read the ISO; the
 # installed system is at /mnt/sysimage.
 %post --nochroot --erroronfail
+set -eu # see %pre
 # One-time code for the first-boot Splashtop deploy, in this machine's /etc
 # only. splashtop-deploy.service deletes it once the machine is registered.
-install -D -m 0600 /run/install/repo/kiosk/splashtop-deploy-code /mnt/sysimage/etc/kiosk/splashtop-deploy-code
+mkdir -p /mnt/sysimage/etc/kiosk
+chmod 0700 /mnt/sysimage/etc/kiosk
+cp /run/install/repo/kiosk/splashtop-deploy-code /mnt/sysimage/etc/kiosk/
+chmod 0600 /mnt/sysimage/etc/kiosk/splashtop-deploy-code
 %end
