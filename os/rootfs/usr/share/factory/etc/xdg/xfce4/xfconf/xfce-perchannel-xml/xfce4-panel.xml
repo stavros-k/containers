@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The panel: one taskbar along the bottom. Shipped as a system default so the
-  panel starts with it; without one, its first start asks the user to choose
-  between Xfce's default layout and an empty panel. Not locked: changeable per
-  user (right-click > Panel).
+  The panel: one taskbar along the bottom. Without a system default, the
+  panel's first start asks the user to choose between Xfce's default layout
+  and an empty panel.
+  Every setting here is enforced: unlocked="root" on each one locks it for
+  everyone but root (xfconf takes user names and @groups, "unlocked" inverts
+  the list; there's no "everyone"). The image's value always wins over what
+  the user has saved in ~/.config/xfce4/xfconf/, so changes here reach every
+  machine with the next update. Settings not listed stay editable per machine.
+  New settings go in with unlocked="root" too.
 
   Panel position, p=N: where it snaps (xfce4-panel 4.20.8 source,
   panel/panel-window.c, enum _SnapPosition):
@@ -19,17 +24,17 @@
   switcher: there's one workspace (xfwm4.xml).
 -->
 <channel name="xfce4-panel" version="1.0">
-  <property name="configver" type="int" value="2"/>
-  <property name="panels" type="array">
+  <property name="configver" type="int" value="2" unlocked="root"/>
+  <property name="panels" type="array" unlocked="root">
     <value type="int" value="1"/>
-    <property name="dark-mode" type="bool" value="true"/>
+    <property name="dark-mode" type="bool" value="true" unlocked="root"/>
     <property name="panel-1" type="empty">
-      <property name="position" type="string" value="p=8;x=0;y=0"/>
-      <property name="length" type="uint" value="100"/>
-      <property name="position-locked" type="bool" value="true"/>
-      <property name="size" type="uint" value="34"/>
-      <property name="icon-size" type="uint" value="0"/>
-      <property name="plugin-ids" type="array">
+      <property name="position" type="string" value="p=8;x=0;y=0" unlocked="root"/>
+      <property name="length" type="uint" value="100" unlocked="root"/>
+      <property name="position-locked" type="bool" value="true" unlocked="root"/>
+      <property name="size" type="uint" value="34" unlocked="root"/>
+      <property name="icon-size" type="uint" value="0" unlocked="root"/>
+      <property name="plugin-ids" type="array" unlocked="root">
         <value type="int" value="1"/>
         <value type="int" value="2"/>
         <value type="int" value="3"/>
@@ -47,39 +52,39 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="string" value="whiskermenu"/>
-    <property name="plugin-2" type="string" value="separator"/>
-    <property name="plugin-3" type="string" value="launcher">
-      <property name="items" type="array">
+    <property name="plugin-1" type="string" value="whiskermenu" unlocked="root"/>
+    <property name="plugin-2" type="string" value="separator" unlocked="root"/>
+    <property name="plugin-3" type="string" value="launcher" unlocked="root">
+      <property name="items" type="array" unlocked="root">
         <value type="string" value="xfce4-terminal-emulator.desktop"/>
       </property>
     </property>
-    <property name="plugin-4" type="string" value="launcher">
-      <property name="items" type="array">
+    <property name="plugin-4" type="string" value="launcher" unlocked="root">
+      <property name="items" type="array" unlocked="root">
         <value type="string" value="xfce4-file-manager.desktop"/>
       </property>
     </property>
-    <property name="plugin-5" type="string" value="launcher">
-      <property name="items" type="array">
+    <property name="plugin-5" type="string" value="launcher" unlocked="root">
+      <property name="items" type="array" unlocked="root">
         <value type="string" value="xfce4-web-browser.desktop"/>
       </property>
     </property>
-    <property name="plugin-6" type="string" value="separator"/>
-    <property name="plugin-7" type="string" value="tasklist">
-      <property name="grouping" type="uint" value="1"/>
+    <property name="plugin-6" type="string" value="separator" unlocked="root"/>
+    <property name="plugin-7" type="string" value="tasklist" unlocked="root">
+      <property name="grouping" type="uint" value="1" unlocked="root"/>
     </property>
-    <property name="plugin-8" type="string" value="separator">
-      <property name="expand" type="bool" value="true"/>
-      <property name="style" type="uint" value="0"/>
+    <property name="plugin-8" type="string" value="separator" unlocked="root">
+      <property name="expand" type="bool" value="true" unlocked="root"/>
+      <property name="style" type="uint" value="0" unlocked="root"/>
     </property>
-    <property name="plugin-9" type="string" value="systray">
-      <property name="square-icons" type="bool" value="true"/>
+    <property name="plugin-9" type="string" value="systray" unlocked="root">
+      <property name="square-icons" type="bool" value="true" unlocked="root"/>
     </property>
-    <property name="plugin-10" type="string" value="pulseaudio"/>
-    <property name="plugin-11" type="string" value="clock"/>
-    <property name="plugin-12" type="string" value="separator">
-      <property name="style" type="uint" value="0"/>
+    <property name="plugin-10" type="string" value="pulseaudio" unlocked="root"/>
+    <property name="plugin-11" type="string" value="clock" unlocked="root"/>
+    <property name="plugin-12" type="string" value="separator" unlocked="root">
+      <property name="style" type="uint" value="0" unlocked="root"/>
     </property>
-    <property name="plugin-13" type="string" value="actions"/>
+    <property name="plugin-13" type="string" value="actions" unlocked="root"/>
   </property>
 </channel>
