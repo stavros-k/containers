@@ -23,6 +23,15 @@ Volume=/usr/share/zot/config.yaml:/etc/zot/config.yaml:ro
 Volume=/usr/lib/zot/secrets:/etc/zot/secrets:ro
 # the image would otherwise look for its default /etc/zot/config.json
 Exec=serve /etc/zot/config.yaml
+# Zot's own check: asks the server's /readyz, exits 0 when ready. The image has
+# no shell, wget or curl. When it keeps failing, the container is killed and
+# systemd restarts it (Restart= below); podman alone would only mark it.
+HealthCmd=/usr/local/bin/zot-linux-amd64 healthcheck /etc/zot/config.yaml
+HealthTimeout=5s
+HealthInterval=30s
+HealthRetries=5
+HealthStartPeriod=15s
+HealthOnFailure=kill
 
 [Service]
 Restart=always
