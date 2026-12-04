@@ -3,7 +3,7 @@
 #   server  docker build --target server .   (the store server: also runs the
 #                                             store's image cache)
 # Each target ends with bootc's lint, so it checks what that image ships.
-FROM quay.io/fedora/fedora-bootc:45 AS base
+FROM quay.io/fedora/fedora-bootc:46 AS base
 
 # packages.sh + the third-party repo files are bind-mounted (not copied), so
 # neither lands in the final image and there's no cleanup. Mounted narrowly
