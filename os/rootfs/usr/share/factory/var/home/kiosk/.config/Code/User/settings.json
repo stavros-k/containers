@@ -1,0 +1,12 @@
+// VS Code's settings for the kiosk user, the same on every machine: the image's
+// version is back on every boot (build/configure/enforce.sh), so a change made
+// on one machine lasts until the next restart. Keys: the Settings UI, or
+// "Preferences: Open Default Settings (JSON)".
+{
+  // Telemetry off.
+  "telemetry.telemetryLevel": "off",
+  // VS Code's own updater off: updates come with the image (the code package).
+  "update.mode": "none",
+  // The feedback and report-an-issue buttons.
+  "telemetry.feedback.enabled": false
+}

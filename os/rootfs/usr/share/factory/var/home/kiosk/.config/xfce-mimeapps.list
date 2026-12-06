@@ -1,7 +1,10 @@
-# Which app opens which kind of file (and link), for every user: the XDG
-# system-wide file, read before Fedora's own defaults in /usr/share/applications
-# (which name Ristretto and Mousepad, not installed). Enforced together with
-# the user's own (rootfs/usr/lib/tmpfiles.d/kiosk-user-overrides.conf).
+# Which app opens which kind of file (and link). The kiosk user's Xfce-only
+# file: of all the places that say this, it's read first (in an Xfce session),
+# before the user's ~/.config/mimeapps.list, where "Open With" and "Default
+# Applications" save, and Fedora's defaults in /usr/share/applications (which
+# name Ristretto and Mousepad, not installed). So a default changed on a
+# machine never wins for a type listed here, and the file itself is enforced
+# (build/configure/enforce.sh). Types not listed here can be set per machine.
 #
 # Types not listed: the first installed app that says it handles them.
 # A type also covers its subtypes: text/plain covers source code, JSON,
@@ -21,7 +24,9 @@ image/gif=chromium-browser.desktop
 image/webp=chromium-browser.desktop
 image/svg+xml=chromium-browser.desktop
 # Text and code
-text/plain=dev.zed.Zed.desktop
-application/x-shellscript=dev.zed.Zed.desktop
+text/plain=code.desktop
+application/x-shellscript=code.desktop
+# Arduino sketches (.ino; the type comes from build/programs/arduino-ide.sh)
+text/x-arduino=arduino-ide.desktop
 # Folders
 inode/directory=thunar.desktop

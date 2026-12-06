@@ -18,7 +18,7 @@
   With length 100 (percent of the screen), 8 is a full-width bottom bar.
 
   Plugins, left to right: app menu (Whisker, searchable), launchers for the
-  preferred terminal, file manager and browser (/etc/xdg/xfce4/helpers.rc),
+  preferred terminal, file manager and browser (~/.config/xfce4/helpers.rc),
   the window list, the tray (network, Bluetooth and other apps' icons), volume,
   clock, and the user menu (log out, restart, shut down). No workspace
   switcher: there's one workspace (xfwm4.xml).

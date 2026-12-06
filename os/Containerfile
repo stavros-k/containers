@@ -30,13 +30,13 @@ RUN \
   --mount=type=bind,source=build/packages/apps.sh,target=/tmp/apps.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
   --mount=type=bind,source=build/repos/ghostty.repo,target=/etc/yum.repos.d/ghostty.repo \
+  --mount=type=bind,source=build/repos/vscode.repo,target=/etc/yum.repos.d/vscode.repo \
   bash /tmp/apps.sh
 
 # programs: pinned upstream releases (not in any repo), one install script and
 # one step each, so bumping one rebuilds only its own step and the ones after
-# it. Ordered from least to most often bumped (Zed gets a Renovate PR most
-# weeks), heaviest first. A new script in build/programs needs its own step
-# here.
+# it. Ordered from least to most often bumped, heaviest first. A new script in
+# build/programs needs its own step here.
 #
 # Downloads go to a tmpfs (TMPDIR, so the scripts' mktemp lands there): it's
 # never part of the layer, so nothing they fetch or unpack can leak into the
@@ -58,12 +58,6 @@ RUN \
   --mount=type=bind,source=build/lib,target=/tmp/lib \
   --mount=type=bind,source=build/programs/splashtop-streamer.sh,target=/tmp/splashtop-streamer.sh \
   TMPDIR=/var/tmp/build bash /tmp/splashtop-streamer.sh
-
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
-  --mount=type=bind,source=build/programs/zed.sh,target=/tmp/zed.sh \
-  TMPDIR=/var/tmp/build bash /tmp/zed.sh
 
 # static config: copied verbatim so it persists in the image
 COPY rootfs/ /

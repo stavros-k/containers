@@ -1,0 +1,32 @@
+// Chromium's enforced settings (policies) for every user: they override the
+// user's own and show at chrome://policy. Names and values:
+// https://chromeenterprise.google/policies/ . Flags, for what has no policy:
+// /etc/chromium/chromium.conf.
+//
+// JSON with comments (hence .jsonc; Chromium reads every file in this folder,
+// whatever its extension). A file Chromium can't read is skipped whole,
+// silently: check chrome://policy after a change.
+{
+  // Web apps and games may play sound without a click first.
+  "AutoplayAllowed": true,
+  // No "make Chromium your default browser" bar (the image already does).
+  "DefaultBrowserSettingEnabled": false,
+  // No Google sign-in or sync: shared machines.
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  // No translate bar.
+  "TranslateEnabled": false,
+  // Sites can't ask to show notifications (2 = block).
+  "DefaultNotificationsSetting": 2,
+  // Nothing keeps running after the last window closes.
+  "BackgroundModeEnabled": false,
+  // No saved passwords: shared machines.
+  "PasswordManagerEnabled": false,
+  // Home and start page: the store server.
+  "HomepageLocation": "http://192.168.12.150:8080",
+  "HomepageIsNewTabPage": false,
+  "ShowHomeButton": true,
+  // 4 = open the pages in RestoreOnStartupURLs.
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": ["http://192.168.12.150:8080"]
+}

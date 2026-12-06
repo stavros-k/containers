@@ -36,5 +36,23 @@ Exec=arduino-ide %U
 Icon=arduino-ide
 Terminal=false
 Categories=Development;IDE;Electronics;
+MimeType=text/x-arduino;
 StartupWMClass=Arduino IDE
 EOF
+
+# Sketches (.ino) as a file type of their own: the shared MIME database has
+# none, so they'd count as plain text and open in the text editor. C++ to
+# anything that doesn't know the type. Which app opens them:
+# ~/.config/xfce-mimeapps.list (in rootfs/usr/share/factory).
+install -d /usr/local/share/mime/packages
+cat >/usr/local/share/mime/packages/arduino-ide.xml <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-arduino">
+    <comment>Arduino sketch</comment>
+    <sub-class-of type="text/x-c++src"/>
+    <glob pattern="*.ino"/>
+  </mime-type>
+</mime-info>
+EOF
+update-mime-database /usr/local/share/mime

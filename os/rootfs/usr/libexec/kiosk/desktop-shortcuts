@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Shortcuts on the kiosk user's desktop, put back at every login (started by
-# /etc/xdg/autostart/kiosk-desktop-shortcuts.desktop): a deleted one comes
+# ~/.config/autostart/kiosk-desktop-shortcuts.desktop): a deleted one comes
 # back, and an app's updated launcher reaches the desktop.
 #
 # Copies of each app's own launcher (.desktop file), owned by the user and
@@ -11,14 +11,16 @@
 #   - Thunar (which runs desktop launchers) asks "Untrusted application
 #     launcher" for one outside the system app folders, unless it's executable
 #     and its checksum is in the file's metadata (gvfs), which is what
-#     "Mark as trusted" in that dialog stores. Set here, with the copy.
+#     "Mark as trusted" in that dialog stores. Set here, with the copy: it
+#     needs the user's session (gvfs), so this can't be a boot-time file in
+#     build/configure/enforce.sh like the rest.
 #
 # Another app: its .desktop file, from /usr/share/applications (packages) or
 # /usr/local/share/applications (build/programs/).
 set -euo pipefail
 
 apps=(
-  /usr/local/share/applications/dev.zed.Zed.desktop
+  /usr/share/applications/code.desktop
   /usr/share/applications/com.mitchellh.ghostty.desktop
   /usr/local/share/applications/arduino-ide.desktop
 )

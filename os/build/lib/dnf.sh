@@ -11,6 +11,8 @@ dnf_excludes=(
   xfce4-power-manager # would set display, power keys and sleep a second time (see
                       # desktop.sh). Nothing pulls it in today; excluded so a future
                       # dependency can't bring it back and blank the screens
+  xfce4-notifyd       # notification popups (see desktop.sh). Nothing pulls it in
+                      # today; excluded so a future dependency can't bring them back
   ibus                # input methods for CJK and similar scripts (~150 MB)
 )
 

@@ -27,11 +27,12 @@ pkgs=(
   # No xfce4-power-manager: display, power keys and sleep are set once, at
   # system level (xorg.conf.d, logind.conf.d, sleep.conf.d); it would set them
   # a second time.
-  xfce4-notifyd               # notification popups
+  # No notification daemon (xfce4-notifyd): no popups over what's on screen.
+  # Apps' notifications go nowhere.
   greybird-dark-theme         # dark GTK theme (xsettings.xml)
   Thunar                      # file manager
   xfce-polkit                 # password prompts for admin actions
-  unclutter-xfixes            # hides an idle mouse cursor (/etc/xdg/autostart/unclutter.desktop)
+  unclutter-xfixes            # hides an idle mouse cursor (~/.config/autostart/unclutter.desktop)
 
   # Network
   NetworkManager-wifi         # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)

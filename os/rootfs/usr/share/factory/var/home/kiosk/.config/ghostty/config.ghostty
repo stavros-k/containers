@@ -1,0 +1,41 @@
+# Ghostty settings for every kiosk, enforced (build/configure/enforce.sh): the
+# kiosk user's own config file, the only one Ghostty reads (it has no
+# system-wide one, not even in /etc/xdg). The image's version is back on every
+# boot, so nothing here is changed per machine for good; for the moment,
+# Ctrl + / Ctrl - / Ctrl 0 resize the font in an open window.
+# Settings not listed keep Ghostty's defaults. Keys and defaults:
+#   ghostty +show-config --default --docs
+
+# - Window
+# Slightly see-through; xfwm4's compositor (on by default) draws it.
+background-opacity = 0.95
+window-padding-balance = true
+window-padding-x = 5
+window-padding-y = 0
+
+# - Look
+theme = "GitHub Dark"
+# No font-family: Ghostty's default is the JetBrains Mono built into it. Naming
+# it here would look for an installed one instead, and without it fontconfig
+# quietly hands over its default monospace (Adwaita Mono).
+
+# - Mouse
+mouse-hide-while-typing = true
+
+# - Behavior
+# Scrollback per tab, 150 MB (default 10 MB); memory is only used as it fills.
+scrollback-limit-bytes = 157286400
+# Selecting text copies it to the clipboard (default: only the X selection,
+# which pastes with the middle button).
+copy-on-select = clipboard
+# Links (URLs) in the output open with Ctrl+click.
+link-url = true
+# Shift+Enter types a newline instead of running the line (e.g. multi-line
+# prompts in Claude Code).
+keybind = shift+enter=text:\n
+
+# - Shell integration (on top of the defaults: cursor, title, path)
+# ssh-env, ssh-terminfo: on ssh, install Ghostty's terminfo on the remote
+# host (or fall back to xterm-256color) and pass TERM_PROGRAM etc. along.
+# sudo: keep TERMINFO, so sudo vim/htop know the terminal.
+shell-integration-features = ssh-env,ssh-terminfo,sudo
