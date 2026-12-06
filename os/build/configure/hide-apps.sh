@@ -12,6 +12,11 @@ hide=(
   xfce4-session-logout.desktop     # "Log Out": autologin logs straight back in; the panel's
                                    # actions button (shut down, restart) stays
   xfce-workspaces-settings.desktop # "Workspaces": all its settings are locked (xfwm4.xml)
+  thunar-bulk-rename.desktop       # "Bulk Rename": Thunar's renamer for many files at once
+  xfce4-color-settings.desktop     # "Color Profiles": monitor/printer ICC profiles (colord)
+  xfce4-mime-settings.desktop      # "Default Applications": would override the image's
+                                   # default browser, terminal and file manager
+                                   # (/etc/xdg/xfce4/helpers.rc) from the user's own file
 )
 
 for f in "${hide[@]}"; do

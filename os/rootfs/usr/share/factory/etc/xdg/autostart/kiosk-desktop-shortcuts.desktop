@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop shortcuts
+Comment=Put back the kiosk's desktop shortcuts (/usr/libexec/kiosk/desktop-shortcuts)
+Exec=/usr/libexec/kiosk/desktop-shortcuts
+NoDisplay=true

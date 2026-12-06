@@ -1,0 +1,27 @@
+# Which app opens which kind of file (and link), for every user: the XDG
+# system-wide file, read before Fedora's own defaults in /usr/share/applications
+# (which name Ristretto and Mousepad, not installed). Enforced together with
+# the user's own (rootfs/usr/lib/tmpfiles.d/kiosk-user-overrides.conf).
+#
+# Types not listed: the first installed app that says it handles them.
+# A type also covers its subtypes: text/plain covers source code, JSON,
+# Markdown, ... (shell scripts aren't one, hence their own line).
+# Types: `gio info -a standard::content-type <file>`; handlers: `gio mime <type>`.
+[Default Applications]
+# Web
+text/html=chromium-browser.desktop
+application/xhtml+xml=chromium-browser.desktop
+x-scheme-handler/http=chromium-browser.desktop
+x-scheme-handler/https=chromium-browser.desktop
+# Documents and pictures: no separate viewer, the browser shows them
+application/pdf=chromium-browser.desktop
+image/png=chromium-browser.desktop
+image/jpeg=chromium-browser.desktop
+image/gif=chromium-browser.desktop
+image/webp=chromium-browser.desktop
+image/svg+xml=chromium-browser.desktop
+# Text and code
+text/plain=dev.zed.Zed.desktop
+application/x-shellscript=dev.zed.Zed.desktop
+# Folders
+inode/directory=thunar.desktop
