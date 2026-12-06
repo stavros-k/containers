@@ -14,6 +14,9 @@ dnf_excludes=(
   xfce4-notifyd       # notification popups (see desktop.sh). Nothing pulls it in
                       # today; excluded so a future dependency can't bring them back
   ibus                # input methods for CJK and similar scripts (~150 MB)
+  localsearch         # file indexer (Tracker "File System Miner"): crawls the disk in
+                      # the background for desktop search, which nothing here uses.
+                      # Nothing requires it; it came in as an optional extra
 )
 
 # dnf_install PKG...: install packages (minus the excludes above), then clean up

@@ -1,9 +1,27 @@
 #!/usr/bin/env bash
-# Hide menu entries we don't want, from packages we keep: NoDisplay=true takes
-# an entry out of the menu (and the Settings Manager) but leaves it working, so
-# it still opens by name, from the panel's buttons, or as a default app.
-# An entry to hide: its file name from /usr/share/applications.
+# Turn off what packages we keep bring along, by editing their .desktop files:
+#   hide       menu entries: NoDisplay=true takes one out of the menu (and the
+#              Settings Manager) but leaves it working, so it still opens by
+#              name or as a default app. File names from /usr/share/applications.
+#   autostart  programs started at login: Hidden=true turns one off (for every
+#              user). File names from /etc/xdg/autostart.
 set -euxo pipefail
+
+# set_key FILE KEY: add KEY=true to FILE's [Desktop Entry] group.
+set_key() {
+  local f=$1 key=$2
+  # fail if a package renamed or dropped it, or sets the key already, rather
+  # than quietly do nothing
+  test -f "$f"
+  if grep -q "^$key=" "$f"; then
+    echo "$key already set: $f" >&2
+    exit 1
+  fi
+  # right under the [Desktop Entry] header: some files have more groups after
+  # it ([Desktop Action ...]), where the key would mean nothing
+  sed -i "0,/^\[Desktop Entry\]\$/s//&\n$key=true/" "$f"
+  grep -qx "$key=true" "$f"
+}
 
 hide=(
   xfce4-mail-reader.desktop        # "Mail Reader": opens the preferred mail app; there's none
@@ -15,22 +33,21 @@ hide=(
   xfce-workspaces-settings.desktop # "Workspaces": all its settings are locked (xfwm4.xml)
   thunar-bulk-rename.desktop       # "Bulk Rename": Thunar's renamer for many files at once
   xfce4-color-settings.desktop     # "Color Profiles": monitor/printer ICC profiles (colord)
+  xfce4-accessibility-settings.desktop # "Accessibility": sticky/slow keys, mouse emulation
   xfce4-mime-settings.desktop      # "Default Applications": the image's choices win
                                    # anyway (~/.config/xfce4/helpers.rc and
                                    # xfce-mimeapps.list, enforced)
 )
 
+autostart=(
+  geoclue-demo-agent.desktop # geoclue2's location agent: nothing here asks for the
+                             # machine's location (the package stays, xdg-desktop-portal
+                             # requires it)
+)
+
 for f in "${hide[@]}"; do
-  f=/usr/share/applications/$f
-  # fail if a package renamed or dropped it, or hides it already, rather than
-  # quietly do nothing
-  test -f "$f"
-  if grep -q '^NoDisplay=' "$f"; then
-    echo "already hidden: $f" >&2
-    exit 1
-  fi
-  # right under the [Desktop Entry] header: some files have more groups after
-  # it ([Desktop Action ...]), where the key would mean nothing
-  sed -i '0,/^\[Desktop Entry\]$/s//&\nNoDisplay=true/' "$f"
-  grep -qx 'NoDisplay=true' "$f"
+  set_key "/usr/share/applications/$f" NoDisplay
+done
+for f in "${autostart[@]}"; do
+  set_key "/etc/xdg/autostart/$f" Hidden
 done

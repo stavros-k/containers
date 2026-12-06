@@ -53,7 +53,13 @@
     </property>
   </property>
   <property name="plugins" type="empty">
-    <property name="plugin-1" type="string" value="whiskermenu" unlocked="root"/>
+    <property name="plugin-1" type="string" value="whiskermenu" unlocked="root">
+      <!-- Opens on All Applications (0 Favorites, 1 Recently Used, 2 All). -->
+      <property name="default-category" type="int" value="2" unlocked="root"/>
+      <!-- No Recently Used: 0 items hides the category. (Favorites has no
+           such setting, its button always shows.) -->
+      <property name="recent-items-max" type="int" value="0" unlocked="root"/>
+    </property>
     <property name="plugin-2" type="string" value="separator" unlocked="root"/>
     <property name="plugin-3" type="string" value="launcher" unlocked="root">
       <property name="items" type="array" unlocked="root">
