@@ -24,8 +24,8 @@ image/gif=chromium-browser.desktop
 image/webp=chromium-browser.desktop
 image/svg+xml=chromium-browser.desktop
 # Text and code
-text/plain=code.desktop
-application/x-shellscript=code.desktop
+text/plain=com.microsoft.VSCode.desktop
+application/x-shellscript=com.microsoft.VSCode.desktop
 # Arduino sketches (.ino; the type comes from build/programs/arduino-ide.sh)
 text/x-arduino=arduino-ide.desktop
 # Folders

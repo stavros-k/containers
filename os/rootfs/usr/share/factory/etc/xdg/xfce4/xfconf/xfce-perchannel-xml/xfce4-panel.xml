@@ -17,8 +17,9 @@
     11 top  12 bottom
   With length 100 (percent of the screen), 8 is a full-width bottom bar.
 
-  Plugins, left to right: app menu (Whisker, searchable), launchers for the
-  preferred terminal, file manager and browser (~/.config/xfce4/helpers.rc),
+  Plugins, left to right: app menu (Whisker, searchable), launchers for
+  Ghostty, Thunar and Chromium (their own .desktop files, for their icons;
+  not Xfce's "preferred app" ones, whose browser button didn't start anything),
   the window list, the tray (network, Bluetooth and other apps' icons), volume,
   clock, and the user menu (log out, restart, shut down). No workspace
   switcher: there's one workspace (xfwm4.xml).
@@ -56,17 +57,17 @@
     <property name="plugin-2" type="string" value="separator" unlocked="root"/>
     <property name="plugin-3" type="string" value="launcher" unlocked="root">
       <property name="items" type="array" unlocked="root">
-        <value type="string" value="xfce4-terminal-emulator.desktop"/>
+        <value type="string" value="com.mitchellh.ghostty.desktop"/>
       </property>
     </property>
     <property name="plugin-4" type="string" value="launcher" unlocked="root">
       <property name="items" type="array" unlocked="root">
-        <value type="string" value="xfce4-file-manager.desktop"/>
+        <value type="string" value="thunar.desktop"/>
       </property>
     </property>
     <property name="plugin-5" type="string" value="launcher" unlocked="root">
       <property name="items" type="array" unlocked="root">
-        <value type="string" value="xfce4-web-browser.desktop"/>
+        <value type="string" value="chromium-browser.desktop"/>
       </property>
     </property>
     <property name="plugin-6" type="string" value="separator" unlocked="root"/>

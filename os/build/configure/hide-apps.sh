@@ -7,8 +7,9 @@ set -euxo pipefail
 
 hide=(
   xfce4-mail-reader.desktop        # "Mail Reader": opens the preferred mail app; there's none
-  xfce4-web-browser.desktop        # "Web Browser": the same as Chromium's own entry; still
-                                   # what the panel's browser button runs
+  xfce4-web-browser.desktop        # "Web Browser", "Terminal Emulator", "File Manager":
+  xfce4-terminal-emulator.desktop  # Xfce's stand-ins for the preferred apps, the same
+  xfce4-file-manager.desktop       # as Chromium's, Ghostty's and Thunar's own entries
   xfce4-session-logout.desktop     # "Log Out": autologin logs straight back in; the panel's
                                    # actions button (shut down, restart) stays
   xfce-workspaces-settings.desktop # "Workspaces": all its settings are locked (xfwm4.xml)

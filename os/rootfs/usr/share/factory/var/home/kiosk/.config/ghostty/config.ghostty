@@ -7,6 +7,9 @@
 #   ghostty +show-config --default --docs
 
 # - Window
+# Tabs in the title bar, next to the window buttons (like macOS's "tabs"
+# title bar), instead of a tab bar under it.
+gtk-titlebar-style = tabs
 # Slightly see-through; xfwm4's compositor (on by default) draws it.
 background-opacity = 0.95
 window-padding-balance = true

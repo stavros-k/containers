@@ -8,5 +8,10 @@
   // VS Code's own updater off: updates come with the image (the code package).
   "update.mode": "none",
   // The feedback and report-an-issue buttons.
-  "telemetry.feedback.enabled": false
+  "telemetry.feedback.enabled": false,
+  // No AI: Copilot and chat, and the "Sign in to use GitHub Copilot" welcome.
+  "chat.disableAIFeatures": true,
+  // Start with an empty window: no Welcome page, no setup walkthrough.
+  "workbench.startupEditor": "none",
+  "workbench.welcomePage.walkthroughs.openOnInstall": false
 }

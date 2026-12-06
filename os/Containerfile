@@ -94,6 +94,9 @@ RUN \
   --mount=type=bind,source=build/configure/hide-apps.sh,target=/tmp/hide-apps.sh \
   bash /tmp/hide-apps.sh
 
+# Every app the desktop shortcuts list is installed (see there).
+RUN /usr/libexec/kiosk/desktop-shortcuts --check
+
 # The registry login, for pulling OS image updates (and, on the store server,
 # for its cache). Only the registry needs one: the HQ and store caches are open
 # for reading on their LAN. Not in git: CI writes secrets/auth.json before

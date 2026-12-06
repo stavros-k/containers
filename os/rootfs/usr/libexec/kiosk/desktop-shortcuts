@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Shortcuts on the kiosk user's desktop, put back at every login (started by
 # ~/.config/autostart/kiosk-desktop-shortcuts.desktop): a deleted one comes
-# back, and an app's updated launcher reaches the desktop.
+# back, an app's updated launcher reaches the desktop, and one taken off the
+# list below (or whose app is gone) is removed.
 #
 # Copies of each app's own launcher (.desktop file), owned by the user and
 # marked trusted, rather than symlinks to it:
@@ -14,23 +15,43 @@
 #     "Mark as trusted" in that dialog stores. Set here, with the copy: it
 #     needs the user's session (gvfs), so this can't be a boot-time file in
 #     build/configure/enforce.sh like the rest.
+# Ours are named kiosk-<launcher>.desktop (the desktop shows each one's Name=,
+# not the file name), so they can be told from the user's own files there.
+#
+# --check: only check that every launcher listed exists; run at build time
+# (Containerfile), so a renamed one fails the build instead of a login.
 #
 # Another app: its .desktop file, from /usr/share/applications (packages) or
 # /usr/local/share/applications (build/programs/).
 set -euo pipefail
 
 apps=(
-  /usr/share/applications/code.desktop
+  /usr/share/applications/com.microsoft.VSCode.desktop
   /usr/share/applications/com.mitchellh.ghostty.desktop
   /usr/local/share/applications/arduino-ide.desktop
 )
 
+if [ "${1-}" = --check ]; then
+  for src in "${apps[@]}"; do
+    test -f "$src" || { echo "desktop-shortcuts: no $src" >&2; exit 1; }
+  done
+  exit 0
+fi
+
 desktop=$HOME/Desktop
 mkdir -p "$desktop"
+keep=()
 for src in "${apps[@]}"; do
-  dst=$desktop/${src##*/}
+  dst=$desktop/kiosk-${src##*/}
+  keep+=("$dst")
   # replaces what's there, a symlink or an edited copy included
   install -m 0755 "$src" "$dst"
   gio set -t string "$dst" metadata::xfce-exe-checksum \
     "$(sha256sum "$dst" | cut -d' ' -f1)"
+done
+
+# ours that are no longer on the list
+for f in "$desktop"/kiosk-*.desktop; do
+  [ -e "$f" ] || continue
+  [[ " ${keep[*]} " == *" $f "* ]] || rm -f "$f"
 done
