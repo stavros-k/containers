@@ -10,6 +10,7 @@ source /tmp/lib/dnf.sh
 pkgs=(
   chromium  # browser
   ghostty   # terminal (from the bind-mounted COPR repo scottames/ghostty)
+  htop      # process viewer, in the terminal
   code      # editor (from Microsoft's repo, build/repos/vscode.repo); its settings:
             # ~/.config/Code/User/settings.json (in rootfs/usr/share/factory)
 )
