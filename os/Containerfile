@@ -59,6 +59,12 @@ RUN \
   --mount=type=bind,source=build/programs/splashtop-streamer.sh,target=/tmp/splashtop-streamer.sh \
   TMPDIR=/var/tmp/build bash /tmp/splashtop-streamer.sh
 
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=build/programs/starship.sh,target=/tmp/starship.sh \
+  TMPDIR=/var/tmp/build bash /tmp/starship.sh
+
 # static config: copied verbatim so it persists in the image
 COPY rootfs/ /
 

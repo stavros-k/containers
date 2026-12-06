@@ -1,0 +1,8 @@
+# Starship's prompt settings for the kiosk user (on by /etc/profile.d/starship.sh),
+# the same on every machine: the image's version is back on every boot
+# (build/configure/enforce.sh). Not listed: Starship's defaults. Settings:
+# https://starship.rs/config/
+
+# How long the last command took, after every command (default: only past 2s).
+[cmd_duration]
+min_time = 0
