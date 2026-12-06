@@ -20,5 +20,16 @@
          workspaces, over a window's title bar roll the window up into it. -->
     <property name="scroll_workspaces" type="bool" value="false" unlocked="root"/>
     <property name="mousewheel_rollup" type="bool" value="false" unlocked="root"/>
+    <!-- Workspace margins (all default 0): space at the screen edges that
+         maximized windows leave free. -->
+    <property name="margin_top" type="int" value="0" unlocked="root"/>
+    <property name="margin_bottom" type="int" value="0" unlocked="root"/>
+    <property name="margin_left" type="int" value="0" unlocked="root"/>
+    <property name="margin_right" type="int" value="0" unlocked="root"/>
+    <!-- New windows get focus and come to the front (both the defaults, set
+         explicitly): with focus stealing prevention on, a window opened by a
+         script or a game launcher can start behind the current one. -->
+    <property name="prevent_focus_stealing" type="bool" value="false" unlocked="root"/>
+    <property name="focus_new" type="bool" value="true" unlocked="root"/>
   </property>
 </channel>
