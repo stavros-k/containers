@@ -171,17 +171,18 @@ RUN \
   bash /tmp/var.sh
 
 # Cube branding, shared by both images: the wallpaper (and later other media),
-# from rootfs-cube/, on the neutral base.
+# on the neutral base.
 FROM base AS cube
 
 # Its name (see the base stage), if this stage is ever booted as is.
 RUN echo 'cube-base-????????' >/etc/hostname
 
-COPY rootfs-cube/ /
-
+# Cube wallpaper
 RUN \
-  --mount=type=bind,source=build/configure/wallpaper.sh,target=/tmp/wallpaper.sh \
-  bash /tmp/wallpaper.sh
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/cube-wallpaper,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
 # Standard image labels (OCI), filled in by build-image.sh from git. The version
 # is what `bootc status` shows on each machine, so it says which build a kiosk

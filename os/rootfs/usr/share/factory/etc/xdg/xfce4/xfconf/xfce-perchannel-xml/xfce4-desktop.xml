@@ -8,7 +8,7 @@
   the user has saved in ~/.config/xfce4/xfconf/, so changes here reach every
   machine with the next update. Settings not listed stay editable per machine,
   the wallpaper included (its settings are per monitor name, so there's no one
-  setting to lock; ours is xfdesktop's default, build/configure/wallpaper.sh).
+  setting to lock; ours is xfdesktop's default, apps/cube-wallpaper).
   New settings go in with unlocked="root" too.
 -->
 <channel name="xfce4-desktop" version="1.0">

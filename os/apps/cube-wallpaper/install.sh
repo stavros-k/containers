@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Our wallpaper as the desktop's default, on every monitor.
+# Our wallpaper (files/usr/share/backgrounds/desktop.png) as the desktop's
+# default, on every monitor. Run at build time, in the cube stage (see
+# Containerfile).
 #
 # Xfce's desktop (xfdesktop) shows a fixed fallback file wherever no wallpaper
 # is set; Fedora builds it with that path set to Fedora's own wallpaper,
@@ -9,11 +11,8 @@
 # differs per machine and cable. The .jxl name is only the path Xfce looks
 # for: the image loader goes by the content, a PNG here.
 #
-# The image is each branding's own (rootfs-cube/ and the like), always at
-# /usr/share/backgrounds/desktop.png, so this script serves them all.
-#
 # Made here rather than kept as a symlink in git, which Windows checkouts turn
-# into a plain text file. Runs after the branding's COPY, which brings the image.
+# into a plain text file.
 set -euxo pipefail
 
 fallback=/usr/share/backgrounds/images/default.jxl

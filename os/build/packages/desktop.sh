@@ -22,7 +22,7 @@ pkgs=(
   greybird-xfwm4-theme        # its dark window borders (xfwm4.xml)
   xfce4-panel                 # panels
   xfce4-whiskermenu-plugin    # searchable app menu on the panel (xfce4-panel.xml)
-  xfdesktop                   # wallpaper and desktop icons (ours: build/configure/wallpaper.sh)
+  xfdesktop                   # wallpaper and desktop icons (ours: apps/cube-wallpaper)
   xfce4-settings              # settings dialogs and the settings daemon
   # No xfce4-power-manager: display, power keys and sleep are set once, at
   # system level (xorg.conf.d, logind.conf.d, sleep.conf.d); it would set them
