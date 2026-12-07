@@ -34,7 +34,6 @@ pkgs=(
   dbus-tools                  # dbus-send: Thunar's Preferences entry (thunar-settings) is
                               # a script that asks Thunar over D-Bus to open the dialog
   xfce-polkit                 # password prompts for admin actions
-  unclutter-xfixes            # hides an idle mouse cursor (~/.config/autostart/unclutter.desktop)
 
   # Network
   NetworkManager-wifi         # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
