@@ -5,8 +5,10 @@
 # on any of it. Run after every step that writes to /var, this deals with what
 # the build legitimately leaves:
 #   1. caches rebuilt at runtime: deleted (explicit list, each with a reason)
-#   2. files that must exist: moved to /usr/share/factory/var and copied back
-#      at boot by a tmpfiles C line, which skips a file that's already there
+#   2. files that must exist: moved to /usr/share/factory/var and put back at
+#      every boot by a tmpfiles r + C pair, like enforce.sh's (see there), so
+#      an updated machine has the image's copy, as a fresh install would (C
+#      alone skips a file that's already there, and keeps an old image's)
 #      (explicit list, each with a reason)
 #   3. empty dirs a package owns: turned into tmpfiles d lines, with the mode
 #      and owner the package gave them. Automatic, like Fedora's own
@@ -27,8 +29,9 @@ rm -f /var/lib/xkb/README.compiled  # README in the X server's keymap cache dir
 # 2. files to keep
 keep=(
   # authselect's hash of the PAM/nsswitch config it generated, written when a
-  # package's scriptlet ran `authselect select`; `authselect check` compares
-  # /etc against it
+  # package's scriptlet ran `authselect select`; `authselect check` and its
+  # boot service (authselect-apply-changes) compare /etc/authselect against it,
+  # so it has to match the image's files there
   /var/lib/authselect/checksum
 )
 
@@ -40,7 +43,10 @@ for f in "${keep[@]}"; do
   read -r mode user group < <(stat -c '%a %U %G' "$f")
   install -D -m "$mode" -o "$user" -g "$group" "$f" "/usr/share/factory$f"
   rm "$f"
-  lines+=("C $f $mode $user $group -")
+  lines+=(
+    "r $f - - - - -"
+    "C $f $mode $user $group -"
+  )
 done
 
 # 3. empty package-owned dirs, deepest first so a parent is empty once its
