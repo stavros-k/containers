@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Shortcuts on the kiosk user's desktop, put back at every login (started by
 # ~/.config/autostart/kiosk-desktop-shortcuts.desktop): a deleted one comes
-# back, an app's updated launcher reaches the desktop, and one taken off the
-# list below (or whose app is gone) is removed.
+# back, an app's updated launcher reaches the desktop, and one no longer listed
+# is removed. Which apps: /usr/share/kiosk/desktop-shortcuts.list, made at
+# build time by each app's install script (desktop_shortcut,
+# os/build/lib/shortcuts.sh).
 #
 # Copies of each app's own launcher (.desktop file), owned by the user and
 # marked trusted, rather than symlinks to it:
@@ -17,29 +19,9 @@
 #     build/configure/enforce.sh like the rest.
 # Ours are named kiosk-<launcher>.desktop (the desktop shows each one's Name=,
 # not the file name), so they can be told from the user's own files there.
-#
-# --check: only check that every launcher listed exists; run at build time
-# (Containerfile), so a renamed one fails the build instead of a login.
-#
-# Another app: its .desktop file, from /usr/share/applications (packages) or
-# /usr/local/share/applications (build/programs/).
 set -euo pipefail
 
-apps=(
-  /usr/share/applications/com.microsoft.VSCode.desktop # VS Code
-  /usr/share/applications/com.mitchellh.ghostty.desktop # Ghostty, the terminal
-  /usr/local/share/applications/arduino-ide.desktop # Arduino IDE (build/programs/arduino-ide.sh)
-  /usr/share/applications/net.azib.ipscan.desktop # Angry IP Scanner (build/programs/ipscan.sh)
-  /usr/share/applications/xfce-display-settings.desktop # "Display": resolution, monitors
-  /usr/share/applications/htop.desktop # opens in the terminal (Terminal=true)
-)
-
-if [ "${1-}" = --check ]; then
-  for src in "${apps[@]}"; do
-    test -f "$src" || { echo "desktop-shortcuts: no $src" >&2; exit 1; }
-  done
-  exit 0
-fi
+mapfile -t apps < <(grep -v '^#' /usr/share/kiosk/desktop-shortcuts.list)
 
 desktop=$HOME/Desktop
 mkdir -p "$desktop"

@@ -6,6 +6,8 @@
 set -euxo pipefail
 # shellcheck source=../lib/install.sh
 source /tmp/lib/install.sh
+# shellcheck source=../lib/shortcuts.sh
+source /tmp/lib/shortcuts.sh
 
 # renovate: datasource=github-releases depName=arduino/arduino-ide
 version=2.3.11
@@ -56,3 +58,5 @@ cat >/usr/local/share/mime/packages/arduino-ide.xml <<EOF
 </mime-info>
 EOF
 update-mime-database /usr/local/share/mime
+
+desktop_shortcut /usr/local/share/applications/arduino-ide.desktop

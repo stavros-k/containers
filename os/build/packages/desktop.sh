@@ -8,6 +8,8 @@
 set -euxo pipefail
 # shellcheck source=../lib/dnf.sh
 source /tmp/lib/dnf.sh
+# shellcheck source=../lib/shortcuts.sh
+source /tmp/lib/shortcuts.sh
 
 pkgs=(
   # Display manager: autologins the kiosk user (/etc/sddm.conf.d/kiosk.conf).
@@ -57,3 +59,6 @@ pkgs=(
 )
 
 dnf_install "${pkgs[@]}"
+
+# "Display": resolution and monitors (xfce4-settings)
+desktop_shortcut /usr/share/applications/xfce-display-settings.desktop

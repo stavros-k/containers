@@ -21,6 +21,7 @@ RUN \
 RUN \
   --mount=type=bind,source=build/packages/desktop.sh,target=/tmp/desktop.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
+  --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
   bash /tmp/desktop.sh
 
 # Each extra .repo goes straight to the path dnf already reads, one mount per
@@ -29,6 +30,7 @@ RUN \
 RUN \
   --mount=type=bind,source=build/packages/apps.sh,target=/tmp/apps.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
+  --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
   --mount=type=bind,source=build/repos/ghostty.repo,target=/etc/yum.repos.d/ghostty.repo \
   --mount=type=bind,source=build/repos/vscode.repo,target=/etc/yum.repos.d/vscode.repo \
   bash /tmp/apps.sh
@@ -99,9 +101,6 @@ RUN \
 RUN \
   --mount=type=bind,source=build/configure/hide-apps.sh,target=/tmp/hide-apps.sh \
   bash /tmp/hide-apps.sh
-
-# Every app the desktop shortcuts list is installed (see there).
-RUN /usr/libexec/kiosk/desktop-shortcuts --check
 
 # The registry login, for pulling OS image updates (and, on the store server,
 # for its cache). Only the registry needs one: the HQ and store caches are open

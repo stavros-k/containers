@@ -6,6 +6,8 @@
 set -euxo pipefail
 # shellcheck source=../lib/dnf.sh
 source /tmp/lib/dnf.sh
+# shellcheck source=../lib/shortcuts.sh
+source /tmp/lib/shortcuts.sh
 
 pkgs=(
   chromium  # browser
@@ -16,3 +18,7 @@ pkgs=(
 )
 
 dnf_install "${pkgs[@]}"
+
+desktop_shortcut /usr/share/applications/com.microsoft.VSCode.desktop
+desktop_shortcut /usr/share/applications/com.mitchellh.ghostty.desktop
+desktop_shortcut /usr/share/applications/htop.desktop # opens in the terminal (Terminal=true)
