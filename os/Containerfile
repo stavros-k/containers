@@ -147,6 +147,7 @@ COPY rootfs/ /
 # packages (services.sh enables sddm). Each step mounts only its own script.
 RUN \
   --mount=type=bind,source=build/configure/user.sh,target=/tmp/user.sh \
+  --mount=type=bind,source=build/lib/groups.sh,target=/build/lib/groups.sh \
   bash /tmp/user.sh
 
 # enforce.sh generates tmpfiles.d/kiosk-enforce.conf from the repo's factory
