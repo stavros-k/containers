@@ -24,14 +24,9 @@ RUN \
   --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
   bash /tmp/desktop.sh
 
-# Each extra .repo goes straight to the path dnf already reads, one mount per
-# file; mounting the whole directory would shadow /etc/yum.repos.d and hide the
-# base repos.
 RUN \
   --mount=type=bind,source=build/packages/apps.sh,target=/tmp/apps.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
-  --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
-  --mount=type=bind,source=build/repos/vscode.repo,target=/etc/yum.repos.d/vscode.repo \
   bash /tmp/apps.sh
 
 # programs: pinned upstream releases (not in any repo), one install script and
