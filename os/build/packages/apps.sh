@@ -11,7 +11,6 @@ source /tmp/lib/shortcuts.sh
 
 pkgs=(
   chromium  # browser
-  htop      # process viewer, in the terminal
   code      # editor (from Microsoft's repo, build/repos/vscode.repo); its settings:
             # ~/.config/Code/User/settings.json (in rootfs/usr/share/factory)
 )
@@ -19,4 +18,3 @@ pkgs=(
 dnf_install "${pkgs[@]}"
 
 desktop_shortcut /usr/share/applications/com.microsoft.VSCode.desktop
-desktop_shortcut /usr/share/applications/htop.desktop # opens in the terminal (Terminal=true)
