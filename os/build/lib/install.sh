@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Helpers for build/programs/*.sh, which install pinned upstream releases that
+# Helpers for the apps/*/install.sh that install pinned upstream releases that
 # aren't in any repo. Sourced, not run (see Containerfile for where it's
 # mounted).
 #

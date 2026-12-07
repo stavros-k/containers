@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # desktop_shortcut LAUNCHER: put an app on the kiosk user's desktop. LAUNCHER
 # is the app's own .desktop file, from /usr/share/applications (packages) or
-# /usr/local/share/applications (build/programs/); call it right after
+# /usr/local/share/applications (our own); call it right after
 # installing the app, so a renamed launcher fails the build instead of a
 # login. Sourced, not run (see Containerfile for where it's mounted).
 #
