@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Arduino IDE
+Comment=Write, compile and upload Arduino sketches
+Exec=arduino-ide %U
+Icon=arduino-ide
+Terminal=false
+Categories=Development;IDE;Electronics;
+MimeType=text/x-arduino;
+StartupWMClass=Arduino IDE

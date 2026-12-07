@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Splashtop Streamer (remote access). It's not in any repo, so we fetch
 # Splashtop's official version-pinned tarball (over HTTPS) and install the RPM
-# inside it. Its files (files/): the state folders and the self-update
-# override below, and the first-boot registration (splashtop-deploy.service).
+# inside it. Its files (files/): its service user, the state folders and the
+# self-update override below, and the first-boot registration
+# (splashtop-deploy.service).
 # Run at build time (see Containerfile).
 #
 # The RPM assumes a writable /opt: it keeps its state (config/ with the deploy
@@ -33,15 +34,10 @@ cd "$(mktemp -d)"
 curl -fsSL -o "$tarball" "$url"
 tar -xzf "$tarball" --no-same-owner "$rpm"
 
-# The service user, declared for systemd-sysusers with a fixed id (same reasoning
-# as sysusers.d/kiosk.conf) and created BEFORE the RPM, so its %pre finds it and
-# skips its own `useradd`. Fixed so the ownership baked into /opt always matches
-# the user sysusers recreates at boot. Written here rather than in rootfs/
-# because rootfs/ is COPY'd after this step and the user must exist now.
-install -D -m 0644 /dev/stdin /usr/lib/sysusers.d/splashtop-streamer.conf <<'EOF'
-# Splashtop Streamer service user; see os/apps/splashtop-streamer in the image source
-u splashtop-streamer 850 "Splashtop Remote Streamer" /opt/splashtop-streamer /sbin/nologin
-EOF
+# The service user (files/usr/lib/sysusers.d/splashtop-streamer.conf), with a
+# fixed id (same reasoning as sysusers.d/kiosk.conf), created BEFORE the RPM so
+# its %pre finds it and skips its own `useradd`. Fixed so the ownership baked
+# into /opt always matches the user sysusers recreates at boot.
 systemd-sysusers /usr/lib/sysusers.d/splashtop-streamer.conf
 
 # The RPM's %pre tries to pull its optional deps itself (`systemd-run yum

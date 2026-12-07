@@ -9,7 +9,7 @@ source /build/lib/dnf.sh
 source /build/lib/shortcuts.sh
 
 # the COPR, for this install only
-cp /tmp/apps/ghostty/ghostty.repo /etc/yum.repos.d/
+cp /tmp/app/ghostty.repo /etc/yum.repos.d/
 dnf_install ghostty
 rm /etc/yum.repos.d/ghostty.repo
 

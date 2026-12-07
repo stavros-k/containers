@@ -8,7 +8,7 @@ source /build/lib/dnf.sh
 source /build/lib/shortcuts.sh
 
 # Microsoft's repo, for this install only
-cp /tmp/apps/vscode/vscode.repo /etc/yum.repos.d/
+cp /tmp/app/vscode.repo /etc/yum.repos.d/
 dnf_install code
 rm /etc/yum.repos.d/vscode.repo
 
