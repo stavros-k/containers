@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Packages for the desktop: display manager, Xfce on X11, network, audio.
 # GPU drivers come before it (drivers.sh), the apps (browser, terminal) after
-# it (apps.sh), each their own layer.
+# it (build/programs/, apps/), each their own layer.
 #
 # X11, not Wayland: the RMM's remote desktop (MeshCentral in Tactical RMM,
 # RMMZit) only works on X11. Xfce is X11-first.
