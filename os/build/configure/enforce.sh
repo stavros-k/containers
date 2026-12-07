@@ -28,9 +28,10 @@
 # write in it.
 #
 # Generated rather than hand-written, so adding a file to the tree is all it
-# takes. The list comes from the repo's tree (bind-mounted at /tmp/factory), not
-# the image's /usr/share/factory, which also holds Fedora's own files (pam.d,
-# issue, …) that must stay untouched.
+# takes. The list comes from the repo's trees, rootfs/usr/share/factory and each
+# app's files/usr/share/factory (apps/<name>; bind-mounted at /tmp/factory and
+# /tmp/apps), not the image's /usr/share/factory, which also holds Fedora's own
+# files (pam.d, issue, …) that must stay untouched.
 set -euxo pipefail
 
 conf=/usr/lib/tmpfiles.d/kiosk-enforce.conf
@@ -49,16 +50,27 @@ mode_for() {
 
 home=/var/home/kiosk
 
+trees=(/tmp/factory)
+for tree in /tmp/apps/*/files/usr/share/factory; do
+  if [ -d "$tree" ]; then trees+=("$tree"); fi
+done
+# paths TYPE: the absolute paths of that type (f, d) in every tree, each once,
+# sorted (so parents come first)
+paths() {
+  for tree in "${trees[@]}"; do
+    (cd "$tree" && find . -mindepth 1 -type "$1" -printf '/%P\n')
+  done | sort -u
+}
+
 {
   echo "# Generated at build time by os/build/configure/enforce.sh (see there)."
   echo "# Apply by hand with: systemd-tmpfiles --create --remove $conf"
   echo "# (without --remove the r lines are skipped and nothing is restored)."
   # the folders above the home files, each once, parents first
-  (cd /tmp/factory && find ".$home" -mindepth 1 -type d | sort) | while IFS= read -r d; do
-    printf '\nd %s 0700 kiosk kiosk -\n' "${d#.}"
+  paths d | grep "^$home/" | while IFS= read -r d; do
+    printf '\nd %s 0700 kiosk kiosk -\n' "$d"
   done
-  (cd /tmp/factory && find . -type f | sort) | while IFS= read -r f; do
-    path=${f#.}
+  paths f | while IFS= read -r path; do
     owner=root
     case "$path" in "$home"/*) owner=kiosk ;; esac
     printf '\nr %s - - - - -\n' "$path"

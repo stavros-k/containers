@@ -31,7 +31,6 @@ RUN \
   --mount=type=bind,source=build/packages/apps.sh,target=/tmp/apps.sh \
   --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
   --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
-  --mount=type=bind,source=build/repos/ghostty.repo,target=/etc/yum.repos.d/ghostty.repo \
   --mount=type=bind,source=build/repos/vscode.repo,target=/etc/yum.repos.d/vscode.repo \
   bash /tmp/apps.sh
 
@@ -73,8 +72,20 @@ RUN \
   --mount=type=bind,source=build/programs/starship.sh,target=/tmp/starship.sh \
   TMPDIR=/var/tmp/build bash /tmp/starship.sh
 
-# static config: copied verbatim so it persists in the image
+# apps with a folder of their own (apps/<name>): its install.sh, and its
+# files/ (a tree mirroring /, copied with rootfs/ below). All in one step, in
+# name order: a new app is just a new folder. Downloads go to a tmpfs, as for
+# the programs above.
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=apps,target=/tmp/apps \
+  for app in /tmp/apps/*/install.sh; do TMPDIR=/var/tmp/build bash "$app" || exit 1; done
+
+# static config: copied verbatim so it persists in the image; the wildcard
+# merges every app's files/ into one tree
 COPY rootfs/ /
+COPY apps/*/files/ /
 
 # Configuration, one script per concern, each its own step. Runs after COPY
 # (enforce.sh needs the factory tree, user.sh the sysusers.d file) and after
@@ -88,6 +99,7 @@ RUN \
 RUN \
   --mount=type=bind,source=build/configure/enforce.sh,target=/tmp/enforce.sh \
   --mount=type=bind,source=rootfs/usr/share/factory,target=/tmp/factory \
+  --mount=type=bind,source=apps,target=/tmp/apps \
   bash /tmp/enforce.sh
 
 RUN \

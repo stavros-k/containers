@@ -12,7 +12,7 @@
   "shellcheck.ignorePatterns": {
     "**/*.ks": true
   },
-  // Follow the "# shellcheck source=" lines in os/build (same as
-  // os/build/.shellcheckrc, for when the extension doesn't pick that up).
+  // Follow the "# shellcheck source=" lines in os/ (same as os/.shellcheckrc,
+  // for when the extension doesn't pick that up).
   "shellcheck.customArgs": ["-x"]
 }
