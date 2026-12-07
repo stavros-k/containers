@@ -207,14 +207,11 @@ RUN echo 'server-????????' >/etc/hostname
 
 LABEL org.opencontainers.image.title="cube-server"
 
-# The cache: Zot as a Podman quadlet, its config and its storage dir.
-COPY rootfs-server/ /
-
-# The cache logs in to the registry with the same login, but Zot wants it as
-# { "<registry>": { "username": ..., "password": ... } }: decode each "auth"
-# and split it at the first ":".
-RUN install -d /usr/lib/zot/secrets && umask 077 && \
-  jq '.auths | map_values(.auth | @base64d | index(":") as $i | {username: .[:$i], password: .[$i+1:]})' \
-  /usr/lib/ostree/auth.json > /usr/lib/zot/secrets/upstream.json
+# Zot, the store's image cache
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/zot,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
 RUN bootc container lint --fatal-warnings --no-truncate
