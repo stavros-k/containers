@@ -15,13 +15,13 @@ FROM quay.io/fedora/fedora-bootc:45 AS base
 # shared install/cleanup and the packages kept out of every step.
 RUN \
   --mount=type=bind,source=build/packages/drivers.sh,target=/tmp/drivers.sh \
-  --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
+  --mount=type=bind,source=build/lib/dnf.sh,target=/build/lib/dnf.sh \
   bash /tmp/drivers.sh
 
 RUN \
   --mount=type=bind,source=build/packages/desktop.sh,target=/tmp/desktop.sh \
-  --mount=type=bind,source=build/lib/dnf.sh,target=/tmp/lib/dnf.sh \
-  --mount=type=bind,source=build/lib/shortcuts.sh,target=/tmp/lib/shortcuts.sh \
+  --mount=type=bind,source=build/lib/dnf.sh,target=/build/lib/dnf.sh \
+  --mount=type=bind,source=build/lib/shortcuts.sh,target=/build/lib/shortcuts.sh \
   bash /tmp/desktop.sh
 
 # programs: pinned upstream releases (not in any repo), one install script and
@@ -34,19 +34,19 @@ RUN \
 # image, even when a script fails halfway, and they need no cleanup.
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=build/lib,target=/build/lib \
   --mount=type=bind,source=build/programs/arduino-ide.sh,target=/tmp/arduino-ide.sh \
   TMPDIR=/var/tmp/build bash /tmp/arduino-ide.sh
 
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=build/lib,target=/build/lib \
   --mount=type=bind,source=build/programs/arduino-cli.sh,target=/tmp/arduino-cli.sh \
   TMPDIR=/var/tmp/build bash /tmp/arduino-cli.sh
 
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=build/lib,target=/build/lib \
   --mount=type=bind,source=build/programs/splashtop-streamer.sh,target=/tmp/splashtop-streamer.sh \
   TMPDIR=/var/tmp/build bash /tmp/splashtop-streamer.sh
 
@@ -56,7 +56,7 @@ RUN \
 # the programs above.
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
+  --mount=type=bind,source=build/lib,target=/build/lib \
   --mount=type=bind,source=apps,target=/tmp/apps \
   for app in /tmp/apps/*/install.sh; do TMPDIR=/var/tmp/build bash "$app" || exit 1; done
 

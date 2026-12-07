@@ -3,8 +3,7 @@
 # fetch Arduino's official release binary. Run at build time via a bind mount
 # (see Containerfile); unpack() is in build/lib/install.sh.
 set -euxo pipefail
-# shellcheck source=../lib/install.sh
-source /tmp/lib/install.sh
+source /build/lib/install.sh
 
 # renovate: datasource=github-releases depName=arduino/arduino-cli
 version=1.6.0

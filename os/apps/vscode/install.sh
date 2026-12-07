@@ -4,10 +4,8 @@
 # ~/.config/Code/User/settings.json. What it opens by default (text, scripts):
 # the desktop's xfce-mimeapps.list. Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../../build/lib/dnf.sh
-source /tmp/lib/dnf.sh
-# shellcheck source=../../build/lib/shortcuts.sh
-source /tmp/lib/shortcuts.sh
+source /build/lib/dnf.sh
+source /build/lib/shortcuts.sh
 
 # Microsoft's repo, for this install only
 cp /tmp/apps/vscode/vscode.repo /etc/yum.repos.d/

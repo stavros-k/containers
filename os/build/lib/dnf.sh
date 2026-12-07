@@ -22,11 +22,12 @@ dnf_excludes=(
 # dnf_install PKG...: install packages (minus the excludes above), then clean up
 # after dnf in the same step.
 #
-# No reposdir override: extra .repo files are bind-mounted straight into
-# /etc/yum.repos.d, so dnf picks them up via its own defaults and keeps finding
-# the base repos wherever the distro puts them. (Pointing reposdir at an
-# explicit list used to work, but Fedora 46 moved the base repos to
-# /usr/share/dnf5/repos.d and the override silently hid every one of them.)
+# No reposdir override: extra .repo files go straight into /etc/yum.repos.d
+# (each app's install.sh copies its own in), so dnf picks them up via its own
+# defaults and keeps finding the base repos wherever the distro puts them.
+# (Pointing reposdir at an explicit list used to work, but Fedora 46 moved the
+# base repos to /usr/share/dnf5/repos.d and the override silently hid every
+# one of them.)
 # dnf auto-imports each repo's declared gpgkey under `-y`.
 dnf_install() {
   dnf -y install "${dnf_excludes[@]/#/--exclude=}" "$@"

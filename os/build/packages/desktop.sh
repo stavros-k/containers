@@ -6,10 +6,8 @@
 # X11, not Wayland: the RMM's remote desktop (MeshCentral in Tactical RMM,
 # RMMZit) only works on X11. Xfce is X11-first.
 set -euxo pipefail
-# shellcheck source=../lib/dnf.sh
-source /tmp/lib/dnf.sh
-# shellcheck source=../lib/shortcuts.sh
-source /tmp/lib/shortcuts.sh
+source /build/lib/dnf.sh
+source /build/lib/shortcuts.sh
 
 pkgs=(
   # Display manager: autologins the kiosk user (/etc/sddm.conf.d/kiosk.conf).

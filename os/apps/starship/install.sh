@@ -5,8 +5,7 @@
 # bash in /etc/profile.d/starship.sh, configured in ~/.config/starship.toml.
 # Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../../build/lib/install.sh
-source /tmp/lib/install.sh
+source /build/lib/install.sh
 
 # renovate: datasource=github-releases depName=starship/starship
 version=1.27.0

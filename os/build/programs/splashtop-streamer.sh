@@ -16,8 +16,7 @@
 # streamer's own self-update is off (SRStreamer.service.d/10-no-self-update.conf)
 # and an outdated streamer risks losing compatibility with Splashtop's service.
 set -euxo pipefail
-# shellcheck source=../lib/dnf.sh
-source /tmp/lib/dnf.sh
+source /build/lib/dnf.sh
 
 # renovate: datasource=custom.splashtop-streamer depName=splashtop-streamer versioning=loose
 version=3.8.6.0

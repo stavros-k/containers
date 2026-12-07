@@ -1,6 +1,5 @@
-# The build scripts (build/, apps/) source helpers from /tmp/lib
-# (where the Containerfile mounts build/lib);
-# their "# shellcheck source=" lines point at the repo copies,
-# relative to each script.
-source-path=SCRIPTDIR
+# The build scripts (build/, apps/, two folders down from here) source helpers
+# from /build/lib, where the Containerfile mounts build/lib: shellcheck looks
+# that absolute path up under os/, so it finds the repo copies.
+source-path=SCRIPTDIR/../..
 external-sources=true

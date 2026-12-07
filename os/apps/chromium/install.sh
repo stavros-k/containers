@@ -6,10 +6,8 @@
 # it (the panel, the preferred browser, what it opens by default): the
 # desktop's own config. Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../../build/lib/dnf.sh
-source /tmp/lib/dnf.sh
-# shellcheck source=../../build/lib/shortcuts.sh
-source /tmp/lib/shortcuts.sh
+source /build/lib/dnf.sh
+source /build/lib/shortcuts.sh
 
 dnf_install chromium
 desktop_shortcut /usr/share/applications/chromium-browser.desktop

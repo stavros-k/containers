@@ -4,8 +4,7 @@
 # Runs before desktop.sh: the desktop (the X server) pulls Mesa in itself, so installed
 # after it, these would already be in the desktop layer.
 set -euxo pipefail
-# shellcheck source=../lib/dnf.sh
-source /tmp/lib/dnf.sh
+source /build/lib/dnf.sh
 
 pkgs=(
   mesa-dri-drivers    # GPU drivers (OpenGL)

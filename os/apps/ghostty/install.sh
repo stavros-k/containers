@@ -5,10 +5,8 @@
 # terminal. Set as the terminal, and on the panel, by the desktop's own config
 # (helpers.rc, xfce4-panel.xml). Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../../build/lib/dnf.sh
-source /tmp/lib/dnf.sh
-# shellcheck source=../../build/lib/shortcuts.sh
-source /tmp/lib/shortcuts.sh
+source /build/lib/dnf.sh
+source /build/lib/shortcuts.sh
 
 # the COPR, for this install only
 cp /tmp/apps/ghostty/ghostty.repo /etc/yum.repos.d/

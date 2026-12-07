@@ -5,10 +5,8 @@
 # release URL along with its one dependency, Java (Fedora's OpenJDK). Ships its
 # own launcher. Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../../build/lib/dnf.sh
-source /tmp/lib/dnf.sh
-# shellcheck source=../../build/lib/shortcuts.sh
-source /tmp/lib/shortcuts.sh
+source /build/lib/dnf.sh
+source /build/lib/shortcuts.sh
 
 # renovate: datasource=github-releases depName=angryip/ipscan
 version=3.12.2
