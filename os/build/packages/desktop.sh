@@ -38,7 +38,6 @@ pkgs=(
   # Network
   NetworkManager-wifi         # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
   network-manager-applet      # network/Wi-Fi tray icon and settings
-  openssh-server              # remote access
 
   # Audio and Bluetooth: the kiosk apps play sound.
   pipewire                    # audio server

@@ -55,6 +55,13 @@ RUN \
   --mount=type=bind,source=apps/updates,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
+# SSH
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/ssh,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
+
 # Splashtop
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
