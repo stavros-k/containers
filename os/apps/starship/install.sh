@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Install Starship, the shell prompt. It's not in Fedora's repos and has no
-# trusted COPR, so we fetch Starship's official release binary. Run at build
-# time via a bind mount (see Containerfile); unpack() is in build/lib/install.sh.
-# Turned on for bash in /etc/profile.d/starship.sh, configured in
-# ~/.config/starship.toml (both in rootfs/usr/share/factory).
+# Starship, the shell prompt. It's not in Fedora's repos and has no trusted
+# COPR, so we fetch Starship's official release binary; unpack() is in
+# build/lib/install.sh. Its files (files/, restored every boot): turned on for
+# bash in /etc/profile.d/starship.sh, configured in ~/.config/starship.toml.
+# Run at build time (see Containerfile).
 set -euxo pipefail
-# shellcheck source=../lib/install.sh
+# shellcheck source=../../build/lib/install.sh
 source /tmp/lib/install.sh
 
 # renovate: datasource=github-releases depName=starship/starship

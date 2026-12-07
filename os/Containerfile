@@ -56,12 +56,6 @@ RUN \
   --mount=type=bind,source=build/programs/splashtop-streamer.sh,target=/tmp/splashtop-streamer.sh \
   TMPDIR=/var/tmp/build bash /tmp/splashtop-streamer.sh
 
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
-  --mount=type=bind,source=build/programs/starship.sh,target=/tmp/starship.sh \
-  TMPDIR=/var/tmp/build bash /tmp/starship.sh
-
 # apps with a folder of their own (apps/<name>): its install.sh, and its
 # files/ (a tree mirroring /, copied with rootfs/ below). All in one step, in
 # name order: a new app is just a new folder. Downloads go to a tmpfs, as for
