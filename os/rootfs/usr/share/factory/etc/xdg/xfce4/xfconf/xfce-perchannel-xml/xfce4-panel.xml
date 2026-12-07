@@ -21,7 +21,7 @@
   Ghostty, Thunar and Chromium (their own .desktop files, for their icons;
   not Xfce's "preferred app" ones, whose browser button didn't start anything),
   the window list, the tray (network, Bluetooth and other apps' icons), volume,
-  clock, and the user menu (log out, restart, shut down). No workspace
+  clock, and the user menu (restart, shut down). No workspace
   switcher: there's one workspace (xfwm4.xml).
 -->
 <channel name="xfce4-panel" version="1.0">
@@ -59,6 +59,11 @@
       <!-- No Recently Used: 0 items hides the category. (Favorites has no
            such setting, its button always shows.) -->
       <property name="recent-items-max" type="int" value="0" unlocked="root"/>
+      <!-- No Lock screen or Switch user buttons (same reasons as the user
+           menu, plugin-13). Its Log out button stays: the dialog it opens is
+           where restart and shut down are. -->
+      <property name="show-command-lockscreen" type="bool" value="false" unlocked="root"/>
+      <property name="show-command-switchuser" type="bool" value="false" unlocked="root"/>
     </property>
     <property name="plugin-2" type="string" value="separator" unlocked="root"/>
     <property name="plugin-3" type="string" value="launcher" unlocked="root">
@@ -92,6 +97,28 @@
     <property name="plugin-12" type="string" value="separator" unlocked="root">
       <property name="style" type="uint" value="0" unlocked="root"/>
     </property>
-    <property name="plugin-13" type="string" value="actions" unlocked="root"/>
+    <property name="plugin-13" type="string" value="actions" unlocked="root">
+      <!-- The user menu: Restart and Shut down only. Each entry is an action,
+           + shown, - hidden; all are listed, since one left out is added back
+           with its default. Hidden: Lock screen (no screen locker is
+           installed, and a fresh install's kiosk user has no password to
+           unlock with), Switch user (there's only the kiosk user), Log out
+           (autologin signs it straight back in: sddm.conf.d/kiosk.conf) and
+           the sleep modes (off: sleep.conf.d/50-kiosk-no-sleep.conf). -->
+      <property name="items" type="array" unlocked="root">
+        <value type="string" value="-lock-screen"/>
+        <value type="string" value="-switch-user"/>
+        <value type="string" value="-separator"/>
+        <value type="string" value="-suspend"/>
+        <value type="string" value="-hibernate"/>
+        <value type="string" value="-hybrid-sleep"/>
+        <value type="string" value="-separator"/>
+        <value type="string" value="+restart"/>
+        <value type="string" value="+shutdown"/>
+        <value type="string" value="-separator"/>
+        <value type="string" value="-logout"/>
+        <value type="string" value="-logout-dialog"/>
+      </property>
+    </property>
   </property>
 </channel>
