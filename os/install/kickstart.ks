@@ -41,7 +41,8 @@ chmod 0600 /etc/ostree/auth.json
 
 # Install to the first internal disk (sda, nvme0n1, …): a whole disk, not
 # removable, not on USB, so the boot stick is never picked. Wiped completely.
-disk="$(lsblk -dn -o NAME,TYPE,RM,TRAN | awk '$2 == "disk" && $3 == 0 && $4 != "usb" { print $1; exit }')"
+# Not zram either: the installer's own swap in RAM, listed as a plain disk.
+disk="$(lsblk -dn -o NAME,TYPE,RM,TRAN | awk '$1 !~ /^zram/ && $2 == "disk" && $3 == 0 && $4 != "usb" { print $1; exit }')"
 if [ -z "$disk" ]; then
   echo "kickstart: no internal disk found" >&2
   exit 1

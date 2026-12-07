@@ -2,3 +2,7 @@ docker-compose.yaml
 apps/jenkins/test
 os/secrets/
 os/out/
+__pycache__/
+os/gen/
+os/generated/
+*.iso

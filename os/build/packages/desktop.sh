@@ -40,6 +40,11 @@ pkgs=(
   NetworkManager-wifi         # Wi-Fi backend for NetworkManager (pulls wpa_supplicant)
   network-manager-applet      # network/Wi-Fi tray icon and settings
   openssh-server              # remote access
+  # Boot health: rolls a failed update back. Checks: ours
+  # (/usr/lib/greenboot/check/required.d/50-kiosk.sh) and the default set's
+  # watchdog check; its config: /etc/greenboot/greenboot.conf.
+  greenboot
+  greenboot-default-health-checks
 
   # Audio and Bluetooth: the kiosk apps play sound.
   pipewire                    # audio server

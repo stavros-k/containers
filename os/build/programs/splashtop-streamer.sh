@@ -75,7 +75,6 @@ done
 # Same rule (sudo/wheel may change the streamer's settings), so drop the /var copy.
 rm -f /var/lib/polkit-1/localauthority/10-vendor.d/com.splashtop.streamer.pkla
 
-# %post already enables it; explicit so the image doesn't depend on that
-systemctl enable SRStreamer.service
+# Enabled (locked) with the other services: build/configure/services.sh.
 
 dnf_clean
