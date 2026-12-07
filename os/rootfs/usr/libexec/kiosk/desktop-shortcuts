@@ -26,9 +26,12 @@
 set -euo pipefail
 
 apps=(
-  /usr/share/applications/com.microsoft.VSCode.desktop
-  /usr/share/applications/com.mitchellh.ghostty.desktop
-  /usr/local/share/applications/arduino-ide.desktop
+  /usr/share/applications/com.microsoft.VSCode.desktop # VS Code
+  /usr/share/applications/com.mitchellh.ghostty.desktop # Ghostty, the terminal
+  /usr/local/share/applications/arduino-ide.desktop # Arduino IDE (build/programs/arduino-ide.sh)
+  /usr/share/applications/net.azib.ipscan.desktop # Angry IP Scanner (build/programs/ipscan.sh)
+  /usr/share/applications/xfce-display-settings.desktop # "Display": resolution, monitors
+  /usr/share/applications/htop.desktop # opens in the terminal (Terminal=true)
 )
 
 if [ "${1-}" = --check ]; then
