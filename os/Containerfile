@@ -35,12 +35,6 @@ RUN \
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
   --mount=type=bind,source=build/lib,target=/tmp/lib \
-  --mount=type=bind,source=build/programs/ipscan.sh,target=/tmp/ipscan.sh \
-  TMPDIR=/var/tmp/build bash /tmp/ipscan.sh
-
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/tmp/lib \
   --mount=type=bind,source=build/programs/arduino-ide.sh,target=/tmp/arduino-ide.sh \
   TMPDIR=/var/tmp/build bash /tmp/arduino-ide.sh
 
