@@ -26,24 +26,11 @@ RUN \
 
 # programs: pinned upstream releases (not in any repo), one install script and
 # one step each, so bumping one rebuilds only its own step and the ones after
-# it. Ordered from least to most often bumped, heaviest first. A new script in
-# build/programs needs its own step here.
+# it. A new script in build/programs needs its own step here.
 #
 # Downloads go to a tmpfs (TMPDIR, so the scripts' mktemp lands there): it's
 # never part of the layer, so nothing they fetch or unpack can leak into the
 # image, even when a script fails halfway, and they need no cleanup.
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/build/lib \
-  --mount=type=bind,source=build/programs/arduino-ide.sh,target=/tmp/arduino-ide.sh \
-  TMPDIR=/var/tmp/build bash /tmp/arduino-ide.sh
-
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/build/lib \
-  --mount=type=bind,source=build/programs/arduino-cli.sh,target=/tmp/arduino-cli.sh \
-  TMPDIR=/var/tmp/build bash /tmp/arduino-cli.sh
-
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
   --mount=type=bind,source=build/lib,target=/build/lib \

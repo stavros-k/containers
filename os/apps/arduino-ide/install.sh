@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Install Arduino IDE 2 (the graphical IDE; arduino-cli.sh installs the separate
-# command-line tool). It's not in Fedora's repos and has no trusted COPR, so we
-# fetch Arduino's official Linux zip. Run at build time via a bind mount (see
-# Containerfile); unpack() is in build/lib/install.sh.
+# Arduino IDE 2, the graphical IDE (the separate command-line tool is
+# apps/arduino-cli). It's not in Fedora's repos and has no trusted COPR, so we
+# fetch Arduino's official Linux zip; unpack() is in build/lib/install.sh. Run
+# at build time (see Containerfile).
 set -euxo pipefail
 source /build/lib/install.sh
 source /build/lib/shortcuts.sh

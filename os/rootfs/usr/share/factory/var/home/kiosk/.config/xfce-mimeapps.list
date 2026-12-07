@@ -26,7 +26,7 @@ image/svg+xml=chromium-browser.desktop
 # Text and code
 text/plain=com.microsoft.VSCode.desktop
 application/x-shellscript=com.microsoft.VSCode.desktop
-# Arduino sketches (.ino; the type comes from build/programs/arduino-ide.sh)
+# Arduino sketches (.ino; the type comes from apps/arduino-ide)
 text/x-arduino=arduino-ide.desktop
 # Folders
 inode/directory=thunar.desktop

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Install arduino-cli. It's not in Fedora's repos and has no trusted COPR, so we
-# fetch Arduino's official release binary. Run at build time via a bind mount
-# (see Containerfile); unpack() is in build/lib/install.sh.
+# arduino-cli, Arduino's command-line tool (the IDE is apps/arduino-ide). It's
+# not in Fedora's repos and has no trusted COPR, so we fetch Arduino's official
+# release binary; unpack() is in build/lib/install.sh.
+# Run at build time (see Containerfile).
 set -euxo pipefail
 source /build/lib/install.sh
 
