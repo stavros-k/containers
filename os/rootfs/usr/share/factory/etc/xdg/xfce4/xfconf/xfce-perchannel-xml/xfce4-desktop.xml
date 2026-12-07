@@ -19,7 +19,7 @@
            and whatever is saved to ~/Desktop. -->
       <property name="show-home" type="bool" value="false" unlocked="root" />
       <property name="show-filesystem" type="bool" value="false" unlocked="root" />
-      <property name="show-trash" type="bool" value="false" unlocked="root" />
+      <property name="show-trash" type="bool" value="true" unlocked="root" />
     </property>
   </property>
 </channel>
