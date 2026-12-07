@@ -34,6 +34,10 @@ HealthStartPeriod=15s
 HealthOnFailure=kill
 
 [Service]
+# /var/lib/zot, the cache's storage (mounted above), created by systemd
+# before the container starts
+StateDirectory=zot
+StateDirectoryMode=0700
 Restart=always
 RestartSec=10
 

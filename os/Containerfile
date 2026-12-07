@@ -125,6 +125,13 @@ RUN \
   --mount=type=bind,source=apps/htop,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
+# nvtop
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/nvtop,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
+
 # unclutter
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
