@@ -47,7 +47,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir "$work/kiosk"
 echo "$image" > "$work/kiosk/image"
 cp "$os/secrets/auth.json" "$os/secrets/splashtop-deploy-code" "$work/kiosk/"
-cp "$os/rootfs/usr/share/factory/etc/containers/registries.conf.d/50-kiosk-image.conf" "$work/kiosk/"
+cp "$os/apps/updates/files/usr/share/factory/etc/containers/registries.conf.d/50-kiosk-image.conf" "$work/kiosk/"
 cp "$here/kickstart.ks" "$work/kickstart.ks"
 
 cache=${XDG_CACHE_HOME:-$HOME/.cache}/kiosk-usb
