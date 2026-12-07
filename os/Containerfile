@@ -62,6 +62,13 @@ RUN \
   --mount=type=bind,source=apps/ssh,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
+# Desktop shortcuts
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/desktop-shortcuts,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
+
 # Splashtop
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
