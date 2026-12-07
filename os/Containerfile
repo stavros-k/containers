@@ -6,6 +6,13 @@
 # Each target ends with bootc's lint, so it checks what that image ships.
 FROM quay.io/fedora/fedora-bootc:45 AS base
 
+# The machine's name: systemd fills each ? with a hex digit from the
+# machine-id, a fixed name per machine (e.g. kiosk-3d9f5e0e). The RMM may
+# rename it later (hostnamectl), a local change that stays (see
+# install/kickstart.ks). This one only shows if this stage is ever booted as
+# is: each stage after it sets its own.
+RUN echo 'base-????????' >/etc/hostname
+
 # Packages, in two steps so changing one part doesn't rebuild (and re-ship)
 # the other: GPU drivers, then the desktop. Drivers go first because the
 # desktop pulls Mesa in itself. The apps come later (programs, apps/). The
@@ -33,6 +40,13 @@ RUN \
 # Downloads go to a tmpfs (TMPDIR, so the scripts' mktemp lands there): it's
 # never part of the layer, so nothing they fetch or unpack can leak into the
 # image, even when a script fails halfway, and they need no cleanup.
+
+# Greenboot
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/greenboot,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
 # Splashtop
 RUN \
@@ -146,6 +160,9 @@ RUN \
 # from rootfs-cube/, on the neutral base.
 FROM base AS cube
 
+# Its name (see the base stage), if this stage is ever booted as is.
+RUN echo 'cube-base-????????' >/etc/hostname
+
 COPY rootfs-cube/ /
 
 RUN \
@@ -174,6 +191,9 @@ LABEL org.opencontainers.image.version="$VERSION" \
 # The kiosk.
 FROM cube AS kiosk
 
+# Its name (see the base stage).
+RUN echo 'kiosk-????????' >/etc/hostname
+
 LABEL org.opencontainers.image.title="cube-kiosk"
 
 RUN bootc container lint --fatal-warnings --no-truncate
@@ -181,6 +201,9 @@ RUN bootc container lint --fatal-warnings --no-truncate
 # The store server: also runs the store's pull-through cache, so the kiosks of
 # a store download each update from the internet once.
 FROM cube AS server
+
+# Its name (see the base stage).
+RUN echo 'server-????????' >/etc/hostname
 
 LABEL org.opencontainers.image.title="cube-server"
 
