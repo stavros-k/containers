@@ -3,8 +3,9 @@
 
     desktop-info hostname  the panel's title
     desktop-info network   the network cards: name, IPv4 address(es), MAC
-    desktop-info image     the running image's version and build time, a
-                           staged update's, the last automatic update check
+    desktop-info image     which image it is (name, tag), the running image's
+                           version and build date, a staged update's, the
+                           last automatic update check
     desktop-info system    greenboot's result, failed services, the uptime
     desktop-info hardware  CPU temperature, memory and disk use
 
@@ -34,9 +35,9 @@ GREEN = "6cc070"
 RED = "e05d5d"
 ORANGE = "e0a040"
 
-# The width of a line's label ("Running", "Checked", "Memory", ...), in
-# characters
-LABEL_WIDTH = 8
+# The width of a line's label, in characters: the longest, "Failed Services",
+# and a space
+LABEL_WIDTH = 16
 
 # Where usage (percent) and the CPU's temperature (°C) turn orange, then red
 ORANGE_FROM = 80
@@ -189,12 +190,13 @@ def built(image):
 
 
 def running_image():
-    """The running image: a dict with its version and timestamp (its build
-    time, in seconds since 1970)."""
+    """The running image: a dict with its version, timestamp (its build
+    time, in seconds since 1970) and container-image-reference (where it comes
+    from)."""
     for deployment in deployments():
         if deployment.get("booted"):
             return deployment
-    return {"version": "", "timestamp": 0}
+    return {"version": "", "timestamp": 0, "container-image-reference": ""}
 
 
 def running_line():
@@ -202,6 +204,39 @@ def running_line():
     line = "Running".ljust(LABEL_WIDTH) + escape(image["version"])
     line += "  " + color(GREY, built(image))
     return line
+
+
+# --- Source -----------------------------------------------------------------
+
+
+def image_source():
+    """Which image the machine runs, and so gets updates of: a dict with its
+    name and tag, e.g. "cube-kiosk" and "stable". The tag is None when the
+    machine is pinned to one build (bootc switch ...@sha256:...), which gets
+    no updates."""
+    # e.g. "ostree-unverified-registry:registry.it-escape.gr/fedora-custom/
+    # cube-kiosk:stable": the name and tag come after the last /
+    reference = running_image()["container-image-reference"]
+    name_and_tag = reference.split("/")[-1]
+
+    if "@" in name_and_tag:
+        # pinned, e.g. "cube-kiosk@sha256:fc45..." or "cube-kiosk:stable@sha256:..."
+        name = name_and_tag.split("@")[0].split(":")[0]
+        return {"name": name, "tag": None}
+    if ":" in name_and_tag:
+        name, tag = name_and_tag.split(":")
+        return {"name": name, "tag": tag}
+    # no tag, which the registry takes as "latest"
+    return {"name": name_and_tag, "tag": "latest"}
+
+
+def source_line():
+    source = image_source()
+    if source["tag"] is None:
+        tag = color(ORANGE, "pinned")
+    else:
+        tag = escape(source["tag"])
+    return "Source".ljust(LABEL_WIDTH) + escape(source["name"]) + "  " + tag
 
 
 # --- Staged update ----------------------------------------------------------
@@ -264,7 +299,7 @@ def checked_line():
 
 
 def image_section():
-    lines = [header_line("Image"), checked_line(), running_line()]
+    lines = [header_line("Image"), source_line(), checked_line(), running_line()]
     update = update_line()
     if update:
         lines.append(update)
@@ -301,7 +336,7 @@ def health_line():
         text = color(RED, "RED")
     else:
         text = color(GREY, "unknown")
-    return "Health".ljust(LABEL_WIDTH) + text
+    return "Boot Health".ljust(LABEL_WIDTH) + text
 
 
 # --- Failed services --------------------------------------------------------
@@ -324,13 +359,13 @@ def failed_services():
 def failed_line():
     names = failed_services()
     if not names:
-        text = color(GREEN, "none")
+        text = color(GREEN, "None")
     else:
         shown = ", ".join(names[:FAILED_SHOWN])
         if len(names) > FAILED_SHOWN:
             shown += " and " + str(len(names) - FAILED_SHOWN) + " more"
         text = color(RED, escape(shown))
-    return "Failed".ljust(LABEL_WIDTH) + text
+    return "Failed Services".ljust(LABEL_WIDTH) + text
 
 
 # --- Uptime -----------------------------------------------------------------
@@ -339,11 +374,11 @@ def failed_line():
 def up_line():
     # Conky's own variable: Conky fills it in at every redraw, not only when
     # this script runs
-    return "Up".ljust(LABEL_WIDTH) + "${uptime_short}"
+    return "Uptime".ljust(LABEL_WIDTH) + "${uptime_short}"
 
 
 def system_section():
-    return [header_line("System"), health_line(), failed_line(), up_line()]
+    return [header_line("System"), up_line(), health_line(), failed_line()]
 
 
 # ============================================================================
