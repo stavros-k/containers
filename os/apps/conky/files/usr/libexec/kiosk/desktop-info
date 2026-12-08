@@ -4,41 +4,121 @@
     desktop-info hostname  the panel's title
     desktop-info network   the network cards: name, IPv4 address(es), MAC
     desktop-info image     the running image's version and build time, a
-                           staged update's
-    desktop-info system    greenboot's result, the uptime
+                           staged update's, the last automatic update check
+    desktop-info system    greenboot's result, failed services, the uptime
+    desktop-info hardware  CPU temperature, memory and disk use
 
 /usr/share/kiosk/desktop-info.conf shows them and refreshes each on its own
 interval. Runs as the kiosk user: rpm-ostree status works unprivileged
 (bootc's doesn't).
 
-Each thing has a function for its value (plain data) and one for its line
-(Conky markup: labels, colours). Lines are in a monospace font and padded with
-spaces into columns.
+The file goes section by section; in each, every thing has a function for its
+value (plain data) and one for its line (Conky markup: label, colours), then
+the section's function puts the lines together. Lines are padded with spaces
+into columns: the panel's font is monospace (see desktop-info.conf).
 """
 
 import datetime
 import json
+import pathlib
+import shutil
 import subprocess
 import sys
+
+# ============================================================================
+# Shared
+# ============================================================================
 
 GREY = "9a9a9a"
 GREEN = "6cc070"
 RED = "e05d5d"
 ORANGE = "e0a040"
 
-# Column widths, in characters
-LABEL_WIDTH = 8  # "Running", "Staged", "Health", "Up"
-NAME_WIDTH = 16  # network card names are at most 15 (the kernel's limit)
-ADDRESS_WIDTH = 17  # an IPv4 address is at most 15
+# The width of a line's label ("Running", "Checked", "Memory", ...), in
+# characters
+LABEL_WIDTH = 8
 
-
-# Values
+# Where usage (percent) and the CPU's temperature (°C) turn orange, then red
+ORANGE_FROM = 80
+RED_FROM = 90
 
 
 def run_json(command):
     """Run a command and return its JSON output, parsed."""
     output = subprocess.run(command, capture_output=True, check=True).stdout
     return json.loads(output)
+
+
+def run_text(command):
+    """Run a command and return its output, as text."""
+    return subprocess.run(command, capture_output=True, check=True, text=True).stdout
+
+
+def escape(value):
+    """A value as Conky text: a $ would start one of Conky's variables."""
+    return value.replace("$", "$$")
+
+
+def color(rgb, markup):
+    """markup in a colour; with None, in the default one."""
+    if rgb is None:
+        return markup
+    return "${color " + rgb + "}" + markup + "${color}"
+
+
+def level_color(value):
+    """ORANGE or RED from ORANGE_FROM or RED_FROM, else None (the default)."""
+    if value >= RED_FROM:
+        return RED
+    if value >= ORANGE_FROM:
+        return ORANGE
+    return None
+
+
+def local_time(seconds):
+    """A time (seconds since 1970) in local time: "2026-12-07 20:02"."""
+    return datetime.datetime.fromtimestamp(seconds).strftime("%Y-%m-%d %H:%M")
+
+
+def gigabytes(size):
+    """A size in bytes, as e.g. "9.6 GiB"."""
+    return f"{size / 1024**3:.1f} GiB"
+
+
+def header_line(title):
+    """A section's first line."""
+    return color(GREY, title)
+
+
+# ============================================================================
+# Hostname section
+# ============================================================================
+
+
+def hostname_line():
+    # Conky's own variable, like up_line()'s
+    return "${font Adwaita Sans:bold:size=16}${nodename}${font}"
+
+
+def hostname_section():
+    return [hostname_line()]
+
+
+# ============================================================================
+# Network section
+# ============================================================================
+
+# Column widths, in characters
+NAME_WIDTH = 16  # network card names are at most 15 (the kernel's limit)
+ADDRESS_WIDTH = 17  # an IPv4 address is at most 15
+
+
+def network_header_line():
+    header = "Network".ljust(NAME_WIDTH) + "Address".ljust(ADDRESS_WIDTH) + "MAC"
+    return header_line(header)
+
+
+# --- Network cards ----------------------------------------------------------
 
 
 def network_cards():
@@ -64,9 +144,43 @@ def network_cards():
     return cards
 
 
+def network_card_line(card):
+    if card["addresses"]:
+        addresses = ",".join(card["addresses"])
+    else:
+        addresses = "-"
+
+    row = card["name"].ljust(NAME_WIDTH) + addresses.ljust(ADDRESS_WIDTH) + card["mac"]
+    row = escape(row)
+    if not card["addresses"]:
+        # unplugged, or no DHCP lease yet
+        row = color(GREY, row)
+    return row
+
+
+def network_section():
+    lines = [network_header_line()]
+    for card in network_cards():
+        lines.append(network_card_line(card))
+    return lines
+
+
+# ============================================================================
+# Image section
+# ============================================================================
+
+
 def deployments():
     """rpm-ostree's deployments: the booted one, the staged one, rollbacks."""
     return run_json(["rpm-ostree", "status", "--json"])["deployments"]
+
+
+def built(image):
+    """When an image was built, in local time: "built 2026-12-07 20:02"."""
+    return f"({local_time(image['timestamp'])})"
+
+
+# --- Running image ----------------------------------------------------------
 
 
 def running_image():
@@ -78,12 +192,86 @@ def running_image():
     return {"version": "", "timestamp": 0}
 
 
+def running_line():
+    image = running_image()
+    line = "Running".ljust(LABEL_WIDTH) + escape(image["version"])
+    line += "  " + color(GREY, built(image))
+    return line
+
+
+# --- Staged update ----------------------------------------------------------
+
+
 def staged_image():
     """An update staged for the next reboot, like running_image(), or None."""
     for deployment in deployments():
         if deployment.get("staged"):
             return deployment
     return None
+
+
+def update_line():
+    """The update staged for the next reboot, or None when there isn't one."""
+    image = staged_image()
+    if image is None:
+        return None
+    line = "Staged".ljust(LABEL_WIDTH) + escape(image["version"])
+    line += "  " + built(image)
+    return color(ORANGE, line)
+
+
+# --- Last update check ------------------------------------------------------
+
+
+def last_update_check():
+    """The automatic update check's last run since boot (bootc's timer, every
+    8 hours): a dict with time (seconds since 1970) and ok, or None when it
+    hasn't run yet."""
+    output = run_text(
+        [
+            "systemctl",
+            "show",
+            "--timestamp=unix",
+            "--property=ExecMainExitTimestamp,Result",
+            "bootc-fetch-apply-updates.service",
+        ]
+    )
+    properties = {}
+    for line in output.splitlines():
+        key, value = line.split("=", 1)
+        properties[key] = value
+
+    exited = properties["ExecMainExitTimestamp"]  # e.g. "@1796674757", or ""
+    if not exited:
+        return None
+    return {"time": int(exited.lstrip("@")), "ok": properties["Result"] == "success"}
+
+
+def checked_line():
+    check = last_update_check()
+    if check is None:
+        text = color(GREY, "not yet since boot")
+    elif check["ok"]:
+        text = local_time(check["time"]) + "  " + color(GREEN, "ok")
+    else:
+        text = local_time(check["time"]) + "  " + color(RED, "failed")
+    return "Checked".ljust(LABEL_WIDTH) + text
+
+
+def image_section():
+    lines = [header_line("Image"), running_line()]
+    update = update_line()
+    if update:
+        lines.append(update)
+    lines.append(checked_line())
+    return lines
+
+
+# ============================================================================
+# System section
+# ============================================================================
+
+# --- Health -----------------------------------------------------------------
 
 
 def greenboot_health():
@@ -101,78 +289,6 @@ def greenboot_health():
     return ""
 
 
-# Markup
-
-
-def escape(value):
-    """A value as Conky text: a $ would start one of Conky's variables."""
-    return value.replace("$", "$$")
-
-
-def color(rgb, markup):
-    return "${color " + rgb + "}" + markup + "${color}"
-
-
-def monospace(markup):
-    """A line in a monospace font, so its columns line up."""
-    return "${font Adwaita Mono:size=10}" + markup + "${font}"
-
-
-def hostname_line():
-    # Conky's own variable, like up_line()'s
-    return "${font Adwaita Sans:bold:size=16}${nodename}${font}"
-
-
-def network_header_line():
-    header = "Network".ljust(NAME_WIDTH) + "Address".ljust(ADDRESS_WIDTH) + "MAC"
-    return monospace(color(GREY, header))
-
-
-def network_card_line(card):
-    if card["addresses"]:
-        addresses = ",".join(card["addresses"])
-    else:
-        addresses = "-"
-
-    row = card["name"].ljust(NAME_WIDTH) + addresses.ljust(ADDRESS_WIDTH) + card["mac"]
-    row = escape(row)
-    if not card["addresses"]:
-        # unplugged, or no DHCP lease yet
-        row = color(GREY, row)
-    return monospace(row)
-
-
-def image_header_line():
-    return monospace(color(GREY, "Image"))
-
-
-def built(image):
-    """When an image was built, in local time: "built 2026-12-07 20:02"."""
-    time = datetime.datetime.fromtimestamp(image["timestamp"])
-    return "built " + time.strftime("%Y-%m-%d %H:%M")
-
-
-def running_line():
-    image = running_image()
-    line = "Running".ljust(LABEL_WIDTH) + escape(image["version"])
-    line += "  " + color(GREY, built(image))
-    return monospace(line)
-
-
-def update_line():
-    """The update staged for the next reboot, or None when there isn't one."""
-    image = staged_image()
-    if image is None:
-        return None
-    line = "Staged".ljust(LABEL_WIDTH) + escape(image["version"])
-    line += "  " + built(image)
-    return monospace(color(ORANGE, line))
-
-
-def system_header_line():
-    return monospace(color(GREY, "System"))
-
-
 def health_line():
     health = greenboot_health()
     if health == "GREEN":
@@ -181,50 +297,149 @@ def health_line():
         text = color(RED, "RED")
     else:
         text = color(GREY, "unknown")
-    return monospace("Health".ljust(LABEL_WIDTH) + text)
+    return "Health".ljust(LABEL_WIDTH) + text
+
+
+# --- Failed services --------------------------------------------------------
+
+# Failed services listed by name; beyond that, only counted
+FAILED_SHOWN = 3
+
+
+def failed_services():
+    """The names of failed services (units), the system's and the kiosk
+    user's."""
+    names = []
+    for scope in ["--system", "--user"]:
+        output = run_text(["systemctl", scope, "--failed", "--plain", "--no-legend"])
+        for line in output.splitlines():
+            names.append(line.split()[0])
+    return names
+
+
+def failed_line():
+    names = failed_services()
+    if not names:
+        text = color(GREEN, "none")
+    else:
+        shown = ", ".join(names[:FAILED_SHOWN])
+        if len(names) > FAILED_SHOWN:
+            shown += " and " + str(len(names) - FAILED_SHOWN) + " more"
+        text = color(RED, escape(shown))
+    return "Failed".ljust(LABEL_WIDTH) + text
+
+
+# --- Uptime -----------------------------------------------------------------
 
 
 def up_line():
     # Conky's own variable: Conky fills it in at every redraw, not only when
     # this script runs
-    return monospace("Up".ljust(LABEL_WIDTH) + "${uptime_short}")
-
-
-# Sections
-
-
-def hostname_section():
-    return [hostname_line()]
-
-
-def network_section():
-    lines = [network_header_line()]
-    for card in network_cards():
-        lines.append(network_card_line(card))
-    return lines
-
-
-def image_section():
-    lines = [image_header_line(), running_line()]
-    update = update_line()
-    if update:
-        lines.append(update)
-    return lines
+    return "Up".ljust(LABEL_WIDTH) + "${uptime_short}"
 
 
 def system_section():
-    return [system_header_line(), health_line(), up_line()]
+    return [header_line("System"), health_line(), failed_line(), up_line()]
 
+
+# ============================================================================
+# Hardware section
+# ============================================================================
+
+
+def usage_text(usage):
+    """Used of total (bytes), and the percentage, coloured by how full it is."""
+    percent = usage["used"] / usage["total"] * 100
+    text = gigabytes(usage["used"]) + " of " + gigabytes(usage["total"])
+    text += f" ({percent:.0f}%)"
+    return color(level_color(percent), text)
+
+
+# --- CPU temperature --------------------------------------------------------
+
+# The CPU's temperature sensor: the hwmon driver's name, and the label of its
+# reading for the whole CPU (Intel, AMD)
+CPU_SENSORS = {
+    "coretemp": "Package id 0",
+    "k10temp": "Tctl",
+}
+
+
+def cpu_temperature():
+    """The CPU's temperature in °C, or None when it has no known sensor (see
+    CPU_SENSORS)."""
+    for hwmon in pathlib.Path("/sys/class/hwmon").iterdir():
+        driver = (hwmon / "name").read_text().strip()
+        if driver not in CPU_SENSORS:
+            continue
+        for label_file in hwmon.glob("temp*_label"):
+            if label_file.read_text().strip() == CPU_SENSORS[driver]:
+                input_file = hwmon / label_file.name.replace("_label", "_input")
+                return int(input_file.read_text()) / 1000  # in millidegrees
+    return None
+
+
+def cpu_line():
+    temperature = cpu_temperature()
+    if temperature is None:
+        text = color(GREY, "unknown")
+    else:
+        text = color(level_color(temperature), f"{temperature:.0f}°C")
+    return "CPU".ljust(LABEL_WIDTH) + text
+
+
+# --- Memory -----------------------------------------------------------------
+
+
+def memory():
+    """Memory: a dict with total and used, in bytes (used: what isn't
+    available to programs, so not counting caches)."""
+    kilobytes = {}
+    with open("/proc/meminfo") as file:
+        for line in file:  # e.g. "MemTotal:       16064956 kB"
+            key, value = line.split(":")
+            kilobytes[key] = int(value.split()[0])
+    total = kilobytes["MemTotal"] * 1024
+    available = kilobytes["MemAvailable"] * 1024
+    return {"total": total, "used": total - available}
+
+
+def memory_line():
+    return "Memory".ljust(LABEL_WIDTH) + usage_text(memory())
+
+
+# --- Disk -------------------------------------------------------------------
+
+
+def disk():
+    """The disk's partition (/var, where everything that changes is kept): a
+    dict with total and used, in bytes."""
+    usage = shutil.disk_usage("/var")
+    return {"total": usage.total, "used": usage.used}
+
+
+def disk_line():
+    return "Disk".ljust(LABEL_WIDTH) + usage_text(disk())
+
+
+def hardware_section():
+    return [header_line("Hardware"), cpu_line(), memory_line(), disk_line()]
+
+
+# ============================================================================
+# Main
+# ============================================================================
 
 ARGS = {
     "hostname": hostname_section,
     "network": network_section,
     "image": image_section,
     "system": system_section,
+    "hardware": hardware_section,
 }
 
 if len(sys.argv) != 2 or sys.argv[1] not in ARGS:
-    sys.exit("usage: desktop-info hostname|network|image|system")
+    sys.exit(f"usage: {'|'.join(ARGS.keys())}")
 
 section = ARGS[sys.argv[1]]
 print("\n".join(section()))
