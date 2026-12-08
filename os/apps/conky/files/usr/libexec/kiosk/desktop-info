@@ -75,6 +75,11 @@ def level_color(value):
     return None
 
 
+def local_date(seconds):
+    """A time (seconds since 1970)'s date, in local time: "2026-12-07"."""
+    return datetime.datetime.fromtimestamp(seconds).strftime("%Y-%m-%d")
+
+
 def local_time(seconds):
     """A time (seconds since 1970) in local time: "2026-12-07 20:02"."""
     return datetime.datetime.fromtimestamp(seconds).strftime("%Y-%m-%d %H:%M")
@@ -176,8 +181,8 @@ def deployments():
 
 
 def built(image):
-    """When an image was built, in local time: "built 2026-12-07 20:02"."""
-    return f"({local_time(image['timestamp'])})"
+    """When an image was built, in local time: "(2026-12-07)"."""
+    return f"({local_date(image['timestamp'])})"
 
 
 # --- Running image ----------------------------------------------------------
@@ -439,7 +444,7 @@ ARGS = {
 }
 
 if len(sys.argv) != 2 or sys.argv[1] not in ARGS:
-    sys.exit(f"usage: {'|'.join(ARGS.keys())}")
+    sys.exit(f"usage: desktop-info {'|'.join(ARGS)}")
 
 section = ARGS[sys.argv[1]]
 print("\n".join(section()))
