@@ -1,0 +1,230 @@
+#!/usr/bin/python3
+"""The desktop info panel's text, in Conky's markup, one section per argument:
+
+    desktop-info hostname  the panel's title
+    desktop-info network   the network cards: name, IPv4 address(es), MAC
+    desktop-info image     the running image's version and build time, a
+                           staged update's
+    desktop-info system    greenboot's result, the uptime
+
+/usr/share/kiosk/desktop-info.conf shows them and refreshes each on its own
+interval. Runs as the kiosk user: rpm-ostree status works unprivileged
+(bootc's doesn't).
+
+Each thing has a function for its value (plain data) and one for its line
+(Conky markup: labels, colours). Lines are in a monospace font and padded with
+spaces into columns.
+"""
+
+import datetime
+import json
+import subprocess
+import sys
+
+GREY = "9a9a9a"
+GREEN = "6cc070"
+RED = "e05d5d"
+ORANGE = "e0a040"
+
+# Column widths, in characters
+LABEL_WIDTH = 8  # "Running", "Staged", "Health", "Up"
+NAME_WIDTH = 16  # network card names are at most 15 (the kernel's limit)
+ADDRESS_WIDTH = 17  # an IPv4 address is at most 15
+
+
+# Values
+
+
+def run_json(command):
+    """Run a command and return its JSON output, parsed."""
+    output = subprocess.run(command, capture_output=True, check=True).stdout
+    return json.loads(output)
+
+
+def network_cards():
+    """The network cards, except loopback: a list of dicts with name,
+    addresses (IPv4, may be empty) and mac."""
+    cards = []
+    for card in run_json(["ip", "-json", "address", "show"]):
+        if card["ifname"] == "lo":
+            continue
+
+        addresses = []
+        for address in card["addr_info"]:
+            if address["family"] == "inet" and address["scope"] == "global":
+                addresses.append(address["local"])
+
+        cards.append(
+            {
+                "name": card["ifname"],
+                "addresses": addresses,
+                "mac": card.get("address", ""),
+            }
+        )
+    return cards
+
+
+def deployments():
+    """rpm-ostree's deployments: the booted one, the staged one, rollbacks."""
+    return run_json(["rpm-ostree", "status", "--json"])["deployments"]
+
+
+def running_image():
+    """The running image: a dict with its version and timestamp (its build
+    time, in seconds since 1970)."""
+    for deployment in deployments():
+        if deployment.get("booted"):
+            return deployment
+    return {"version": "", "timestamp": 0}
+
+
+def staged_image():
+    """An update staged for the next reboot, like running_image(), or None."""
+    for deployment in deployments():
+        if deployment.get("staged"):
+            return deployment
+    return None
+
+
+def greenboot_health():
+    """greenboot's result of the last boot check: GREEN, RED, or ""."""
+    try:
+        with open("/etc/motd.d/boot-status") as file:
+            status = file.read()  # e.g. "... status is GREEN."
+    except FileNotFoundError:
+        return ""
+
+    if "GREEN" in status:
+        return "GREEN"
+    if "RED" in status:
+        return "RED"
+    return ""
+
+
+# Markup
+
+
+def escape(value):
+    """A value as Conky text: a $ would start one of Conky's variables."""
+    return value.replace("$", "$$")
+
+
+def color(rgb, markup):
+    return "${color " + rgb + "}" + markup + "${color}"
+
+
+def monospace(markup):
+    """A line in a monospace font, so its columns line up."""
+    return "${font Adwaita Mono:size=10}" + markup + "${font}"
+
+
+def hostname_line():
+    # Conky's own variable, like up_line()'s
+    return "${font Adwaita Sans:bold:size=16}${nodename}${font}"
+
+
+def network_header_line():
+    header = "Network".ljust(NAME_WIDTH) + "Address".ljust(ADDRESS_WIDTH) + "MAC"
+    return monospace(color(GREY, header))
+
+
+def network_card_line(card):
+    if card["addresses"]:
+        addresses = ",".join(card["addresses"])
+    else:
+        addresses = "-"
+
+    row = card["name"].ljust(NAME_WIDTH) + addresses.ljust(ADDRESS_WIDTH) + card["mac"]
+    row = escape(row)
+    if not card["addresses"]:
+        # unplugged, or no DHCP lease yet
+        row = color(GREY, row)
+    return monospace(row)
+
+
+def image_header_line():
+    return monospace(color(GREY, "Image"))
+
+
+def built(image):
+    """When an image was built, in local time: "built 2026-12-07 20:02"."""
+    time = datetime.datetime.fromtimestamp(image["timestamp"])
+    return "built " + time.strftime("%Y-%m-%d %H:%M")
+
+
+def running_line():
+    image = running_image()
+    line = "Running".ljust(LABEL_WIDTH) + escape(image["version"])
+    line += "  " + color(GREY, built(image))
+    return monospace(line)
+
+
+def update_line():
+    """The update staged for the next reboot, or None when there isn't one."""
+    image = staged_image()
+    if image is None:
+        return None
+    line = "Staged".ljust(LABEL_WIDTH) + escape(image["version"])
+    line += "  " + built(image)
+    return monospace(color(ORANGE, line))
+
+
+def system_header_line():
+    return monospace(color(GREY, "System"))
+
+
+def health_line():
+    health = greenboot_health()
+    if health == "GREEN":
+        text = color(GREEN, "GREEN")
+    elif health == "RED":
+        text = color(RED, "RED")
+    else:
+        text = color(GREY, "unknown")
+    return monospace("Health".ljust(LABEL_WIDTH) + text)
+
+
+def up_line():
+    # Conky's own variable: Conky fills it in at every redraw, not only when
+    # this script runs
+    return monospace("Up".ljust(LABEL_WIDTH) + "${uptime_short}")
+
+
+# Sections
+
+
+def hostname_section():
+    return [hostname_line()]
+
+
+def network_section():
+    lines = [network_header_line()]
+    for card in network_cards():
+        lines.append(network_card_line(card))
+    return lines
+
+
+def image_section():
+    lines = [image_header_line(), running_line()]
+    update = update_line()
+    if update:
+        lines.append(update)
+    return lines
+
+
+def system_section():
+    return [system_header_line(), health_line(), up_line()]
+
+
+ARGS = {
+    "hostname": hostname_section,
+    "network": network_section,
+    "image": image_section,
+    "system": system_section,
+}
+
+if len(sys.argv) != 2 or sys.argv[1] not in ARGS:
+    sys.exit("usage: desktop-info hostname|network|image|system")
+
+section = ARGS[sys.argv[1]]
+print("\n".join(section()))

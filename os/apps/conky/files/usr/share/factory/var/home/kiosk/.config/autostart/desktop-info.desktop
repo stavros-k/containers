@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop info
+Comment=Hostname, network addresses, image version and health on the desktop (Conky)
+Exec=conky --config=/usr/share/kiosk/desktop-info.conf
+NoDisplay=true

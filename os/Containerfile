@@ -139,6 +139,13 @@ RUN \
   --mount=type=bind,source=apps/unclutter,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
+# Desktop info
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/conky,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
+
 # Starship
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
