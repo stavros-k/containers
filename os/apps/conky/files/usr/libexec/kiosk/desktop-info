@@ -264,11 +264,10 @@ def checked_line():
 
 
 def image_section():
-    lines = [header_line("Image"), running_line()]
+    lines = [header_line("Image"), checked_line(), running_line()]
     update = update_line()
     if update:
         lines.append(update)
-    lines.append(checked_line())
     return lines
 
 
