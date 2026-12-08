@@ -8,4 +8,5 @@
 set -euxo pipefail
 source /build/lib/dnf.sh
 
-dnf_install conky
+# glxinfo and xrandr: the panel's graphics section (see desktop-info)
+dnf_install conky glx-utils xrandr

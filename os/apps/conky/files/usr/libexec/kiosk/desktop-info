@@ -8,6 +8,8 @@
                            last automatic update check
     desktop-info system    greenboot's result, failed services, the uptime
     desktop-info hardware  CPU temperature, memory and disk use
+    desktop-info graphics  the GPU, whether it renders (or the CPU does), the
+                           connected displays
 
 /usr/share/kiosk/desktop-info.conf shows them and refreshes each on its own
 interval. Runs as the kiosk user: rpm-ostree status works unprivileged
@@ -466,6 +468,118 @@ def hardware_section():
 
 
 # ============================================================================
+# Graphics section
+# ============================================================================
+
+# --- GPU and rendering ------------------------------------------------------
+
+# Renderers that draw on the CPU (Mesa's), which is what OpenGL falls back to
+# when the GPU's driver doesn't load: the desktop still works, games stutter
+SOFTWARE_RENDERERS = ["llvmpipe", "softpipe", "Software Rasterizer"]
+
+
+def gpu():
+    """What OpenGL renders with: a dict with name (glxinfo's renderer, e.g.
+    "Mesa Intel(R) UHD Graphics 730 (ADL-S GT1)") and accelerated (False when
+    it's one of SOFTWARE_RENDERERS), or None when glxinfo fails."""
+    try:
+        output = run_text(["glxinfo", "-B"])
+    except subprocess.CalledProcessError:
+        return None
+
+    name = ""
+    for line in output.splitlines():
+        if line.startswith("OpenGL renderer string:"):
+            name = line.split(":", 1)[1].strip()
+
+    accelerated = True
+    for software in SOFTWARE_RENDERERS:
+        if software in name:
+            accelerated = False
+    return {"name": name, "accelerated": accelerated}
+
+
+def gpu_line(info):
+    if info is None:
+        text = color(GREY, "unknown")
+    else:
+        text = escape(info["name"])
+    return "GPU".ljust(LABEL_WIDTH) + text
+
+
+def rendering_line(info):
+    if info is None:
+        text = color(GREY, "unknown")
+    elif info["accelerated"]:
+        text = color(GREEN, "accelerated")
+    else:
+        text = color(RED, "software, on the CPU")
+    return "Rendering".ljust(LABEL_WIDTH) + text
+
+
+# --- Displays ---------------------------------------------------------------
+
+ROTATIONS = ["left", "right", "inverted"]
+
+
+def displays():
+    """The connected displays, from xrandr: a list of dicts with name (the
+    output, e.g. "HDMI-2"), resolution (e.g. "1920x1080", "" when it's off),
+    refresh (in Hz, e.g. "60", or "") and rotation ("left", "right",
+    "inverted", or "" when not rotated)."""
+    found = []
+    display = None
+    # --current: what X already knows (it hears about plugged screens itself);
+    # --query would probe every port for screens, over their cables, each time
+    for line in run_text(["xrandr", "--current"]).splitlines():
+        words = line.split()
+
+        # An output, e.g. "HDMI-2 connected primary 1920x1080+0+0 left (normal
+        # left inverted ...) 1872mm x 1053mm"
+        if not line.startswith(" "):
+            display = None
+            if len(words) < 2 or words[1] != "connected":
+                continue
+            display = {"name": words[0], "resolution": "", "refresh": "", "rotation": ""}
+            for word in words[2:]:
+                if word.startswith("("):
+                    break
+                if "+" in word:  # its size and position
+                    display["resolution"] = word.split("+")[0]
+                if word in ROTATIONS:
+                    display["rotation"] = word
+            found.append(display)
+
+        # One of its modes, e.g. "   1920x1080     60.00*+  50.00": the
+        # refresh rate in use is marked *
+        elif display is not None:
+            for word in words[1:]:
+                if "*" in word:
+                    display["refresh"] = str(round(float(word.strip("*+"))))
+    return found
+
+
+def display_line(display):
+    if not display["resolution"]:
+        text = color(GREY, "off")
+    else:
+        text = display["resolution"]
+        if display["refresh"]:
+            text += " " + display["refresh"] + "Hz"
+        if display["rotation"]:
+            text += "  " + display["rotation"]
+    return escape(display["name"]).ljust(LABEL_WIDTH) + text
+
+
+def graphics_section():
+    info = gpu()
+    lines = [header_line("Graphics"), gpu_line(info), rendering_line(info)]
+    for display in displays():
+        lines.append(display_line(display))
+    return lines
+
+
+# ============================================================================
 # Main
 # ============================================================================
 
@@ -475,6 +589,7 @@ ARGS = {
     "image": image_section,
     "system": system_section,
     "hardware": hardware_section,
+    "graphics": graphics_section,
 }
 
 if len(sys.argv) != 2 or sys.argv[1] not in ARGS:
