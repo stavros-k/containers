@@ -15,7 +15,7 @@ After=network-online.target
 
 [Container]
 # renovate: datasource=docker depName=ghcr.io/project-zot/zot-linux-amd64
-Image=ghcr.io/project-zot/zot-linux-amd64:v2.1.23@sha256:b68f727fe35c1eb45b2ae91519dfb0e33192d69b5104882c3e7809b7146c4a02
+Image=ghcr.io/project-zot/zot-linux-amd64:v2.1.24@sha256:9988964dc3f76fed99ad9097d096724d2ebce996643de27fc3915c83491b5a91
 ContainerName=zot
 PublishPort=5000:5000
 Volume=/var/lib/zot:/var/lib/registry:Z
