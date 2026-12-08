@@ -8,7 +8,7 @@ set -euxo pipefail
 source /build/lib/install.sh
 
 # renovate: datasource=github-releases depName=starship/starship
-version=1.27.0
+version=1.28.0
 
 cd "$(mktemp -d)"
 curl -fsSL -o starship.tar.gz "https://github.com/starship/starship/releases/download/v${version}/starship-x86_64-unknown-linux-gnu.tar.gz"
