@@ -8,5 +8,6 @@
 set -euxo pipefail
 source /build/lib/dnf.sh
 
-# glxinfo and xrandr: the panel's graphics section (see desktop-info)
-dnf_install conky glx-utils xrandr
+# glxinfo and xrandr: the panel's graphics section; pactl (pulseaudio-utils):
+# its audio section (see desktop-info)
+dnf_install conky glx-utils xrandr pulseaudio-utils

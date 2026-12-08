@@ -10,6 +10,8 @@
     desktop-info hardware  CPU temperature, memory and disk use
     desktop-info graphics  the GPU, whether it renders (or the CPU does), the
                            connected displays
+    desktop-info audio     the default output (device, port), its volume, the
+                           apps playing
 
 /usr/share/kiosk/desktop-info.conf shows them and refreshes each on its own
 interval. Runs as the kiosk user: rpm-ostree status works unprivileged
@@ -540,7 +542,12 @@ def displays():
             display = None
             if len(words) < 2 or words[1] != "connected":
                 continue
-            display = {"name": words[0], "resolution": "", "refresh": "", "rotation": ""}
+            display = {
+                "name": words[0],
+                "resolution": "",
+                "refresh": "",
+                "rotation": "",
+            }
             for word in words[2:]:
                 if word.startswith("("):
                     break
@@ -580,6 +587,124 @@ def graphics_section():
 
 
 # ============================================================================
+# Audio section
+# ============================================================================
+
+# --- Output, port and volume ------------------------------------------------
+
+
+def default_output():
+    """The default audio output (PipeWire's, through pactl): a dict with name
+    (e.g. "Built-in Audio Analog Stereo"), port (e.g. "Speakers", or ""),
+    plugged (False when the port reports nothing plugged in, else True or
+    None: unknown), volume (percent) and muted; None when there's none."""
+    try:
+        default = run_text(["pactl", "get-default-sink"]).strip()
+        sinks = run_json(["pactl", "--format=json", "list", "sinks"])
+    except subprocess.CalledProcessError:
+        return None
+
+    for sink in sinks:
+        if sink["name"] != default:
+            continue
+
+        port = ""
+        plugged = None
+        for candidate in sink["ports"]:
+            if candidate["name"] == sink.get("active_port"):
+                port = candidate["description"]
+                # "available", "not available" or "availability unknown"
+                if candidate["availability"] == "available":
+                    plugged = True
+                if candidate["availability"] == "not available":
+                    plugged = False
+
+        # one per channel, e.g. {"front-left": {"value_percent": "100%", ...}}
+        volume = 0
+        for channel in sink["volume"].values():
+            volume = max(volume, int(channel["value_percent"].rstrip("%")))
+
+        return {
+            "name": sink["description"],
+            "port": port,
+            "plugged": plugged,
+            "volume": volume,
+            "muted": sink["mute"],
+        }
+    return None
+
+
+def output_line(output):
+    if output is None:
+        text = color(RED, "none")
+    else:
+        text = escape(output["name"])
+    return "Output".ljust(LABEL_WIDTH) + text
+
+
+def port_line(output):
+    if output is None or not output["port"]:
+        text = color(GREY, "-")
+    else:
+        text = escape(output["port"])
+        if output["plugged"] is False:
+            text += "  " + color(ORANGE, "nothing plugged in")
+    return "Port".ljust(LABEL_WIDTH) + text
+
+
+def volume_line(output):
+    if output is None:
+        text = color(GREY, "-")
+    elif output["muted"]:
+        text = color(RED, "muted")
+    elif output["volume"] == 0:
+        text = color(ORANGE, "0%")
+    else:
+        text = str(output["volume"]) + "%"
+    return "Volume".ljust(LABEL_WIDTH) + text
+
+
+# --- Playing ----------------------------------------------------------------
+
+
+def playing_apps():
+    """The names of the apps sending sound right now (not paused)"""
+    try:
+        streams = run_json(["pactl", "--format=json", "list", "sink-inputs"])
+    except subprocess.CalledProcessError:
+        return []
+
+    apps = []
+    for stream in streams:
+        if stream["corked"]:  # paused
+            continue
+        app = stream["properties"].get("application.name", "unknown")
+        if app not in apps:
+            apps.append(app)
+    return apps
+
+
+def playing_line():
+    apps = playing_apps()
+    if not apps:
+        text = color(GREY, "nothing")
+    else:
+        text = escape(", ".join(apps))
+    return "Playing".ljust(LABEL_WIDTH) + text
+
+
+def audio_section():
+    output = default_output()
+    return [
+        header_line("Audio"),
+        output_line(output),
+        port_line(output),
+        volume_line(output),
+        playing_line(),
+    ]
+
+
+# ============================================================================
 # Main
 # ============================================================================
 
@@ -590,6 +715,7 @@ ARGS = {
     "system": system_section,
     "hardware": hardware_section,
     "graphics": graphics_section,
+    "audio": audio_section,
 }
 
 if len(sys.argv) != 2 or sys.argv[1] not in ARGS:
