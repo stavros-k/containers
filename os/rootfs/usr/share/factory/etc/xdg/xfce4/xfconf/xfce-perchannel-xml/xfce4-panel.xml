@@ -17,12 +17,12 @@
     11 top  12 bottom
   With length 100 (percent of the screen), 8 is a full-width bottom bar.
 
-  Plugins, left to right: app menu (Whisker, searchable), launchers for
-  Ghostty, Thunar and Chromium (their own .desktop files, for their icons;
-  not Xfce's "preferred app" ones, whose browser button didn't start anything),
-  the window list, the tray (network, Bluetooth and other apps' icons), volume,
-  clock, and the user menu (restart, shut down). No workspace
-  switcher: there's one workspace (xfwm4.xml).
+  Plugins, left to right: app menu (Whisker, searchable), the window list, the
+  tray (network, Bluetooth and other apps' icons), volume, clock, and the user
+  menu (restart, shut down). No launcher buttons: the apps are on the desktop
+  (apps/desktop-shortcuts), and the launcher plugin can't work with locked
+  settings (it retries saving its items every second, leaking memory). No
+  workspace switcher: there's one workspace (xfwm4.xml).
 -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2" unlocked="root"/>
@@ -38,10 +38,6 @@
       <property name="plugin-ids" type="array" unlocked="root">
         <value type="int" value="1"/>
         <value type="int" value="2"/>
-        <value type="int" value="3"/>
-        <value type="int" value="4"/>
-        <value type="int" value="5"/>
-        <value type="int" value="6"/>
         <value type="int" value="7"/>
         <value type="int" value="8"/>
         <value type="int" value="9"/>
@@ -66,22 +62,6 @@
       <property name="show-command-switchuser" type="bool" value="false" unlocked="root"/>
     </property>
     <property name="plugin-2" type="string" value="separator" unlocked="root"/>
-    <property name="plugin-3" type="string" value="launcher" unlocked="root">
-      <property name="items" type="array" unlocked="root">
-        <value type="string" value="com.mitchellh.ghostty.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-4" type="string" value="launcher" unlocked="root">
-      <property name="items" type="array" unlocked="root">
-        <value type="string" value="thunar.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-5" type="string" value="launcher" unlocked="root">
-      <property name="items" type="array" unlocked="root">
-        <value type="string" value="chromium-browser.desktop"/>
-      </property>
-    </property>
-    <property name="plugin-6" type="string" value="separator" unlocked="root"/>
     <property name="plugin-7" type="string" value="tasklist" unlocked="root">
       <property name="grouping" type="uint" value="1" unlocked="root"/>
     </property>
