@@ -1,0 +1,18 @@
+// Lets the kiosk user restart Splashtop Streamer, which its autostart entry
+// (~/.config/autostart/splashtop-session.desktop) does at every desktop login.
+//
+// The streamer reads the X server's login cookie once, when it starts. A desktop
+// session that restarts without a reboot (a crash, SDDM logging back in, a log
+// out) brings a new X server and cookie, and remote sessions then fail with
+// "Failed to connect X server" until the streamer restarts. At boot the restart
+// is harmless: try-restart does nothing if the streamer isn't running yet.
+//
+// Only try-restart, only this unit (systemd's polkit details "unit", "verb").
+polkit.addRule(function (action, subject) {
+  if (action.id == "org.freedesktop.systemd1.manage-units" &&
+      action.lookup("unit") == "SRStreamer.service" &&
+      action.lookup("verb") == "try-restart" &&
+      subject.user == "kiosk") {
+    return polkit.Result.YES;
+  }
+});

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Splashtop session
+Comment=Restarts Splashtop Streamer for this desktop session (see 50-kiosk-splashtop.rules)
+Exec=systemctl try-restart --no-block SRStreamer.service
+NoDisplay=true

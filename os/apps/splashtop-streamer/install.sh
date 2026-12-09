@@ -2,8 +2,9 @@
 # Splashtop Streamer (remote access). It's not in any repo, so we fetch
 # Splashtop's official version-pinned tarball (over HTTPS) and install the RPM
 # inside it. Its files (files/): its service user, the state folders and the
-# self-update override below, and the first-boot registration
-# (splashtop-deploy.service).
+# self-update override below, the first-boot registration
+# (splashtop-deploy.service), and its restart at each desktop login
+# (polkit-1/rules.d/50-kiosk-splashtop.rules, see there).
 # Run at build time (see Containerfile).
 #
 # The RPM assumes a writable /opt: it keeps its state (config/ with the deploy
