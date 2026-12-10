@@ -18,7 +18,7 @@ RUN set -ex; \
 	\
 	ls -l /ell.traineddata /eng.traineddata /osd.traineddata
 
-FROM apache/tika:4.2.0-full@sha256:12a6b0332f1c047dc80489f336ca39fb2332e1810e75cc84e7b07a9b502c1cb0
+FROM apache/tika:4.3.0-full@sha256:e1355a6497d8250d76e62ec7e71eb9e48f3c6a713b2130a5ca1dd85c61a30aff
 
 # Greek is missing from the languages upstream installs (eng ita fra spa deu jpn);
 # osd drives orientation and script detection on skewed scans
