@@ -1,5 +1,5 @@
 FROM opencloudeu/web-extensions:apollon-1.1.1@sha256:8ed6d221bd5019230ae1743bfef3fc683a4741d89f7e10d7d46404fb77ff07bf AS apollon
-FROM opencloudeu/web-extensions:arcade-3.0.0@sha256:edde27eff55251c846fb8fb1b3b7f0356d43ce34bb14cb55b03f910fc797785d AS arcade
+FROM opencloudeu/web-extensions:arcade-3.1.0@sha256:f2c713f3c81f0af33a183e77e7c02e5139af2baa98f43acaee1c2f86ac93a7f9 AS arcade
 FROM opencloudeu/web-extensions:bpmn-1.1.2@sha256:4bcfcb257e39606b7df8cc2d7630cf361f2618242c9e0e7a7228878443ed81d4 AS bpmn
 FROM opencloudeu/web-extensions:calculator-2.1.0@sha256:44fa52cd3984ffb5accea3e1364b5f81c48a6941dfe86117a6339e2b9614bf7e AS calculator
 FROM opencloudeu/web-extensions:draw-io-2.2.1@sha256:334455bb42002f4b5c49608d3a7dcc844ba1b1e3104d6ee40763ced5cf43ce06 AS draw-io
@@ -7,7 +7,7 @@ FROM opencloudeu/web-extensions:excalidraw-1.2.0@sha256:93eaa94de58c9df5bd47aa42
 FROM opencloudeu/web-extensions:external-sites-2.2.0@sha256:6706a938f3e7938059dfeed3d9ccc551025dd01ab8c722cb022b3edf24db2a4e AS external-sites
 FROM opencloudeu/web-extensions:importer-2.0.2@sha256:febe93fd35cb2296cbd3faccb991fb54a225f010cddb8d32369c5ec191f2fe57 AS importer
 FROM opencloudeu/web-extensions:json-viewer-2.1.0@sha256:fe43f1bb92d62c283ea6ed4a8b8d069f8ff4cfcaa75acbdec08fd9c256705df4 AS json-viewer
-FROM opencloudeu/web-extensions:maps-3.1.1@sha256:b7044f892ea82d997a6b66216259cde452a2145b060a4f8696a879a7048f16c2 AS maps
+FROM opencloudeu/web-extensions:maps-3.2.0@sha256:ef25fc6b8a2edc2db6e14594ce9caaabbd0bab45c1d605b597861afa72cb2d7b AS maps
 FROM opencloudeu/web-extensions:pastebin-2.2.1@sha256:b38ae1c99caa6abb4f596b74546e42828c264f774bf758c9700426972baa9253 AS pastebin
 FROM opencloudeu/web-extensions:progress-bars-2.1.0@sha256:53933b5dbbae03b75e9cc78d775b8b8fd1d6bc651b73dfffcd66df120ef1c951 AS progress-bars
 FROM opencloudeu/web-extensions:unzip-2.2.3@sha256:6ad5fc4742f3a867276ff245710d220ccc78b998ce687e9cfb0de7f8e99eb61b AS unzip
