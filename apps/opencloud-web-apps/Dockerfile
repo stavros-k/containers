@@ -3,7 +3,7 @@ FROM opencloudeu/web-extensions:arcade-3.1.0@sha256:f2c713f3c81f0af33a183e77e7c0
 FROM opencloudeu/web-extensions:bpmn-1.1.2@sha256:4bcfcb257e39606b7df8cc2d7630cf361f2618242c9e0e7a7228878443ed81d4 AS bpmn
 FROM opencloudeu/web-extensions:calculator-2.1.0@sha256:44fa52cd3984ffb5accea3e1364b5f81c48a6941dfe86117a6339e2b9614bf7e AS calculator
 FROM opencloudeu/web-extensions:draw-io-2.3.0@sha256:826580c3269a432f47afed53032fd6751c67fcb2c8a3ae65e0ec3f60397eb0e0 AS draw-io
-FROM opencloudeu/web-extensions:excalidraw-1.2.0@sha256:93eaa94de58c9df5bd47aa42622879804189c9d17e5495f16d7f35fab30fdce8 AS excalidraw
+FROM opencloudeu/web-extensions:excalidraw-1.3.0@sha256:995e1a131a4341dcb2acdcbefc52a74ca0eca9e010c6201dc06453eda8bc2b7e AS excalidraw
 FROM opencloudeu/web-extensions:external-sites-2.2.0@sha256:6706a938f3e7938059dfeed3d9ccc551025dd01ab8c722cb022b3edf24db2a4e AS external-sites
 FROM opencloudeu/web-extensions:importer-2.0.2@sha256:febe93fd35cb2296cbd3faccb991fb54a225f010cddb8d32369c5ec191f2fe57 AS importer
 FROM opencloudeu/web-extensions:json-viewer-2.1.0@sha256:fe43f1bb92d62c283ea6ed4a8b8d069f8ff4cfcaa75acbdec08fd9c256705df4 AS json-viewer
