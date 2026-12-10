@@ -2,7 +2,7 @@ FROM opencloudeu/web-extensions:apollon-1.1.1@sha256:8ed6d221bd5019230ae1743bfef
 FROM opencloudeu/web-extensions:arcade-3.0.0@sha256:edde27eff55251c846fb8fb1b3b7f0356d43ce34bb14cb55b03f910fc797785d AS arcade
 FROM opencloudeu/web-extensions:bpmn-1.1.2@sha256:4bcfcb257e39606b7df8cc2d7630cf361f2618242c9e0e7a7228878443ed81d4 AS bpmn
 FROM opencloudeu/web-extensions:calculator-2.1.0@sha256:44fa52cd3984ffb5accea3e1364b5f81c48a6941dfe86117a6339e2b9614bf7e AS calculator
-FROM opencloudeu/web-extensions:draw-io-2.2.1@sha256:334455bb42002f4b5c49608d3a7dcc844ba1b1e3104d6ee40763ced5cf43ce06 AS draw-io
+FROM opencloudeu/web-extensions:draw-io-2.3.0@sha256:826580c3269a432f47afed53032fd6751c67fcb2c8a3ae65e0ec3f60397eb0e0 AS draw-io
 FROM opencloudeu/web-extensions:excalidraw-1.2.0@sha256:93eaa94de58c9df5bd47aa42622879804189c9d17e5495f16d7f35fab30fdce8 AS excalidraw
 FROM opencloudeu/web-extensions:external-sites-2.2.0@sha256:6706a938f3e7938059dfeed3d9ccc551025dd01ab8c722cb022b3edf24db2a4e AS external-sites
 FROM opencloudeu/web-extensions:importer-2.0.2@sha256:febe93fd35cb2296cbd3faccb991fb54a225f010cddb8d32369c5ec191f2fe57 AS importer
