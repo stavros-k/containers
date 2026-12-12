@@ -7,16 +7,18 @@
 # listed package hard-requires fails the install, which is the signal to drop
 # it here instead.
 dnf_excludes=(
-  xfce4-screensaver   # blanks and locks the screen when idle; a kiosk does neither
-  xfce4-power-manager # would set display, power keys and sleep a second time (see
-                      # desktop.sh). Nothing pulls it in today; excluded so a future
-                      # dependency can't bring it back and blank the screens
-  xfce4-notifyd       # notification popups (see desktop.sh). Nothing pulls it in
-                      # today; excluded so a future dependency can't bring them back
-  ibus                # input methods for CJK and similar scripts (~150 MB)
-  localsearch         # file indexer (Tracker "File System Miner"): crawls the disk in
-                      # the background for desktop search, which nothing here uses.
-                      # Nothing requires it; it came in as an optional extra
+  mate-screensaver         # blanks and locks the screen when idle; a kiosk does neither
+  mate-power-manager       # would set display, power keys and sleep a second time (see
+                           # desktop.sh); it also crashes without UPower (not installed)
+  mate-notification-daemon # notification popups (see desktop.sh)
+  qt6-qtvirtualkeyboard    # SDDM's on-screen keyboard (sddm-x11 recommends it): only
+                           # for its login screen, which autologin skips, and off
+                           # there unless configured (InputMethod=)
+  fortune-mod              # sayings for mate-panel's "Fish" applet, which isn't used
+  ibus                     # input methods for CJK and similar scripts (~150 MB)
+  localsearch              # file indexer (Tracker "File System Miner"): crawls the disk
+                           # in the background for desktop search, which nothing here
+                           # uses. Nothing requires it; it came in as an optional extra
 )
 
 # dnf_install PKG...: install packages (minus the excludes above), then clean up

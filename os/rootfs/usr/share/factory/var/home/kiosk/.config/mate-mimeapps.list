@@ -1,6 +1,6 @@
-# Which app opens which kind of file (and link). The kiosk user's Xfce-only
-# file: of all the places that say this, it's read first (in an Xfce session),
-# before the user's ~/.config/mimeapps.list, where "Open With" and "Default
+# Which app opens which kind of file (and link). The kiosk user's MATE-only
+# file: of all the places that say this, it's read first (in a MATE session),
+# before the user's ~/.config/mimeapps.list, where "Open With" and "Preferred
 # Applications" save, and Fedora's defaults in /usr/share/applications (which
 # name Ristretto and Mousepad, not installed). So a default changed on a
 # machine never wins for a type listed here, and the file itself is enforced
@@ -29,4 +29,4 @@ application/x-shellscript=com.microsoft.VSCode.desktop
 # Arduino sketches (.ino; the type comes from apps/arduino-ide)
 text/x-arduino=arduino-ide.desktop
 # Folders
-inode/directory=thunar.desktop
+inode/directory=caja-folder-handler.desktop

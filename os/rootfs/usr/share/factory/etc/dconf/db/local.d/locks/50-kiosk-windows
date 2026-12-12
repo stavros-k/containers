@@ -1,0 +1,5 @@
+# Locks each key in ../50-kiosk-windows, one per line (dconf doesn't lock a
+# whole folder): the image's value always wins, and settings dialogs grey it
+# out. A key added there gets its line here.
+/org/mate/marco/general/num-workspaces
+/org/mate/marco/general/focus-new-windows

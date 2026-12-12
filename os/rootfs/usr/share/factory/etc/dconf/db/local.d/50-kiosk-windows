@@ -1,0 +1,12 @@
+# Window manager (marco): only what differs from its defaults, or matters
+# enough to pin. Keys and defaults:
+# `gsettings list-recursively org.mate.Marco.general`. Locked, like every key
+# here (see 50-kiosk-look).
+
+[org/mate/marco/general]
+# One workspace (default 4): nothing to switch between on a kiosk.
+num-workspaces=1
+# New windows get focus and come to the front (the default, set explicitly):
+# with 'strict', a window opened by a script or a game launcher can start
+# behind the current one.
+focus-new-windows='smart'

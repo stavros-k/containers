@@ -1,0 +1,43 @@
+# Locks each key in ../50-kiosk-panel, one per line (dconf doesn't lock a
+# whole folder): the image's value always wins, and settings dialogs grey it
+# out. A key added there gets its line here.
+/org/mate/panel/general/locked-down
+/org/mate/panel/general/toplevel-id-list
+/org/mate/panel/general/object-id-list
+/org/mate/panel/toplevels/bottom/orientation
+/org/mate/panel/toplevels/bottom/expand
+/org/mate/panel/toplevels/bottom/size
+/org/mate/panel/objects/menu/object-type
+/org/mate/panel/objects/menu/toplevel-id
+/org/mate/panel/objects/menu/position
+/org/mate/panel/objects/menu/locked
+/org/mate/panel/objects/windows/object-type
+/org/mate/panel/objects/windows/applet-iid
+/org/mate/panel/objects/windows/toplevel-id
+/org/mate/panel/objects/windows/position
+/org/mate/panel/objects/windows/locked
+/org/mate/panel/objects/windows/prefs/group-windows
+/org/mate/panel/objects/tray/object-type
+/org/mate/panel/objects/tray/applet-iid
+/org/mate/panel/objects/tray/toplevel-id
+/org/mate/panel/objects/tray/position
+/org/mate/panel/objects/tray/panel-right-stick
+/org/mate/panel/objects/tray/locked
+/org/mate/panel/objects/volume/object-type
+/org/mate/panel/objects/volume/applet-iid
+/org/mate/panel/objects/volume/toplevel-id
+/org/mate/panel/objects/volume/position
+/org/mate/panel/objects/volume/panel-right-stick
+/org/mate/panel/objects/volume/locked
+/org/mate/panel/objects/clock/object-type
+/org/mate/panel/objects/clock/applet-iid
+/org/mate/panel/objects/clock/toplevel-id
+/org/mate/panel/objects/clock/position
+/org/mate/panel/objects/clock/panel-right-stick
+/org/mate/panel/objects/clock/locked
+/org/mate/panel/objects/shutdown/object-type
+/org/mate/panel/objects/shutdown/action-type
+/org/mate/panel/objects/shutdown/toplevel-id
+/org/mate/panel/objects/shutdown/position
+/org/mate/panel/objects/shutdown/panel-right-stick
+/org/mate/panel/objects/shutdown/locked

@@ -1,0 +1,6 @@
+# Locks each key in ../50-kiosk-session, one per line (dconf doesn't lock a
+# whole folder): the image's value always wins, and settings dialogs grey it
+# out. A key added there gets its line here.
+/org/mate/desktop/lockdown/disable-lock-screen
+/org/mate/desktop/lockdown/disable-log-out
+/org/mate/desktop/lockdown/disable-user-switching

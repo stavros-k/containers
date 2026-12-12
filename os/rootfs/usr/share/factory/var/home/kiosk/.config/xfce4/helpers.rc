@@ -1,9 +1,0 @@
-# Xfce's Preferred Applications: what the panel's Terminal, Browser and File
-# Manager launchers (and "Open Terminal Here" and the like) start. The kiosk
-# user's own file, so it wins over Xfce's /etc/xdg/xfce4/helpers.rc and over
-# what "Default Applications" would save (enforced, see
-# build/configure/enforce.sh). Values are helper names, from
-# /usr/share/xfce4/helpers/*.desktop (X-XFCE-Binaries); ghostty's is ours.
-WebBrowser=chromium
-TerminalEmulator=ghostty
-FileManager=thunar

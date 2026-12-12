@@ -1,0 +1,7 @@
+# The terminal for apps that ask for "a terminal" (xdg-terminal-exec, the
+# freedesktop proposal GLib tries first): what opens htop, nvtop and other
+# launchers with Terminal=true, from the desktop and the file manager. Read by
+# /usr/bin/xdg-terminal-exec (apps/ghostty); one desktop entry per line, the
+# first installed one wins. MATE's own launcher code uses its setting instead
+# (dconf, 50-kiosk-terminal).
+com.mitchellh.ghostty.desktop

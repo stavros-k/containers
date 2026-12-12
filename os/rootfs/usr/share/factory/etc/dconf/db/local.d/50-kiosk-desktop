@@ -1,0 +1,10 @@
+# The desktop (Caja draws it): no Home or Computer icons (both default true),
+# the Trash stays. It holds the app shortcuts (desktop_shortcut,
+# build/lib/shortcuts.sh) and whatever is saved to ~/Desktop.
+# Keys: `gsettings list-recursively org.mate.caja.desktop`. Locked, like every
+# key here (see 50-kiosk-look).
+
+[org/mate/caja/desktop]
+home-icon-visible=false
+computer-icon-visible=false
+trash-icon-visible=true

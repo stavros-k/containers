@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Image-owned config, reasserted over local drift on every boot: the one way
-# the image enforces a whole file, in /etc or in the kiosk user's home. (Xfce's
-# settings are enforced per setting, by xfconf locks in their files here.)
+# the image enforces a whole file, in /etc or in the kiosk user's home. (The desktop's
+# settings are enforced per setting, by dconf locks: rootfs/…/dconf/db/local.d/.)
 #
 # The canonical copies live in the read-only factory tree /usr/share/factory
 # (rootfs/usr/share/factory in the repo), which mirrors absolute paths:

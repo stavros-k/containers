@@ -1,0 +1,8 @@
+# Ghostty as MATE's terminal: what MATE's own code starts for a terminal (the
+# panel's launchers with Terminal=true, "Run in terminal"). Locked, like every
+# key here (see rootfs/…/local.d/50-kiosk-look). Everything else finds it
+# through /etc/xdg/xdg-terminals.list.
+
+[org/mate/desktop/applications/terminal]
+exec='ghostty'
+exec-arg='-e'

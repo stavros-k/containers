@@ -23,5 +23,5 @@ wait_for() {
 }
 
 wait_for "SDDM isn't running" systemctl is-active --quiet sddm.service
-wait_for "no Xfce session for the kiosk user" pgrep -u kiosk -x xfce4-session
+wait_for "no MATE session for the kiosk user" pgrep -u kiosk -x mate-session
 wait_for "Splashtop Streamer isn't running" systemctl is-active --quiet SRStreamer.service

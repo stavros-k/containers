@@ -62,13 +62,6 @@ RUN \
   --mount=type=bind,source=apps/ssh,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
-# Desktop shortcuts
-RUN \
-  --mount=type=tmpfs,target=/var/tmp/build \
-  --mount=type=bind,source=build/lib,target=/build/lib \
-  --mount=type=bind,source=apps/desktop-shortcuts,target=/tmp/app \
-  TMPDIR=/var/tmp/build bash /build/lib/app.sh
-
 # Splashtop
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
@@ -178,6 +171,11 @@ RUN \
   --mount=type=bind,source=rootfs/usr/share/factory,target=/tmp/factory \
   --mount=type=bind,source=apps,target=/tmp/apps \
   bash /tmp/enforce.sh
+
+# dconf.sh after enforce.sh, which puts the dconf files in place.
+RUN \
+  --mount=type=bind,source=build/configure/dconf.sh,target=/tmp/dconf.sh \
+  bash /tmp/dconf.sh
 
 RUN \
   --mount=type=bind,source=build/configure/services.sh,target=/tmp/services.sh \

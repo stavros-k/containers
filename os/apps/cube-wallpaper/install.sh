@@ -3,13 +3,11 @@
 # default, on every monitor. Run at build time, in the cube stage (see
 # Containerfile).
 #
-# Xfce's desktop (xfdesktop) shows a fixed fallback file wherever no wallpaper
-# is set; Fedora builds it with that path set to Fedora's own wallpaper,
-# /usr/share/backgrounds/images/default.jxl (from desktop-backgrounds-compat).
-# Pointing that path at our image works whatever the monitors are called,
-# where Xfce's own setting is per monitor name (monitorHDMI-1, ...), which
-# differs per machine and cable. The .jxl name is only the path Xfce looks
-# for: the image loader goes by the content, a PNG here.
+# The desktop's wallpaper setting (locked, rootfs/…/dconf/db/local.d/
+# 50-kiosk-look) names Fedora's own wallpaper,
+# /usr/share/backgrounds/images/default.jxl (from desktop-backgrounds-compat),
+# so the base image stays neutral; here, that path becomes ours. The .jxl name
+# is only the path: the image loader goes by the content, a PNG here.
 #
 # Made here rather than kept as a symlink in git, which Windows checkouts turn
 # into a plain text file.

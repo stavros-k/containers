@@ -32,7 +32,7 @@ install -Dm0644 icon.png /usr/local/share/icons/hicolor/512x512/apps/arduino-ide
 # (files/usr/local/share/mime/packages/arduino-ide.xml): the shared MIME
 # database has none, so they'd count as plain text and open in the text
 # editor. C++ to anything that doesn't know the type. Which app opens them:
-# ~/.config/xfce-mimeapps.list (in rootfs/usr/share/factory).
+# ~/.config/mate-mimeapps.list (in rootfs/usr/share/factory).
 update-mime-database /usr/local/share/mime
 
 desktop_shortcut /usr/local/share/applications/arduino-ide.desktop

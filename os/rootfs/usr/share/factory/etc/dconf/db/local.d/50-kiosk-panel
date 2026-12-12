@@ -1,0 +1,72 @@
+# The panel: one taskbar along the bottom. Locked, like every key here (see
+# 50-kiosk-look), the layout included: MATE keeps it in dconf too (which
+# panels, which items, where), and with locked-down nobody can add, move or
+# remove items either. Keys: `gsettings list-recursively org.mate.panel`, and
+# org.mate.panel.toplevel and org.mate.panel.object for each panel and item
+# (relocatable: their paths are below).
+#
+# Items, left to right: the app menu, the window list, then from the right
+# edge (panel-right-stick, position counted from the right): the tray
+# (network, Bluetooth and other apps' icons), volume, clock, and Shut down
+# (its dialog has Restart and Shut down). No launcher buttons: the apps are on
+# the desktop (desktop_shortcut, build/lib/shortcuts.sh). No workspace
+# switcher: there's one workspace (50-kiosk-windows).
+
+[org/mate/panel/general]
+locked-down=true
+toplevel-id-list=['bottom']
+object-id-list=['menu', 'windows', 'tray', 'volume', 'clock', 'shutdown']
+
+[org/mate/panel/toplevels/bottom]
+orientation='bottom'
+expand=true
+size=34
+
+[org/mate/panel/objects/menu]
+object-type='menu'
+toplevel-id='bottom'
+position=0
+locked=true
+
+[org/mate/panel/objects/windows]
+object-type='applet'
+applet-iid='WnckletFactory::WindowListApplet'
+toplevel-id='bottom'
+position=10
+locked=true
+
+# A program's windows share one button (default 'never').
+[org/mate/panel/objects/windows/prefs]
+group-windows='always'
+
+[org/mate/panel/objects/tray]
+object-type='applet'
+applet-iid='NotificationAreaAppletFactory::NotificationArea'
+toplevel-id='bottom'
+position=30
+panel-right-stick=true
+locked=true
+
+[org/mate/panel/objects/volume]
+object-type='applet'
+applet-iid='GvcAppletFactory::GvcApplet'
+toplevel-id='bottom'
+position=20
+panel-right-stick=true
+locked=true
+
+[org/mate/panel/objects/clock]
+object-type='applet'
+applet-iid='ClockAppletFactory::ClockApplet'
+toplevel-id='bottom'
+position=10
+panel-right-stick=true
+locked=true
+
+[org/mate/panel/objects/shutdown]
+object-type='action'
+action-type='shutdown'
+toplevel-id='bottom'
+position=0
+panel-right-stick=true
+locked=true

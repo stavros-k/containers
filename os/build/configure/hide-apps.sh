@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Turn off what packages we keep bring along, by editing their .desktop files:
 #   hide       menu entries: NoDisplay=true takes one out of the menu (and the
-#              Settings Manager) but leaves it working, so it still opens by
+#              Control Center) but leaves it working, so it still opens by
 #              name or as a default app. File names from /usr/share/applications.
 #   autostart  programs started at login: Hidden=true turns one off (for every
 #              user). File names from /etc/xdg/autostart.
@@ -24,19 +24,13 @@ set_key() {
 }
 
 hide=(
-  xfce4-mail-reader.desktop        # "Mail Reader": opens the preferred mail app; there's none
-  xfce4-web-browser.desktop        # "Web Browser", "Terminal Emulator", "File Manager":
-  xfce4-terminal-emulator.desktop  # Xfce's stand-ins for the preferred apps, the same
-  xfce4-file-manager.desktop       # as Chromium's, Ghostty's and Thunar's own entries
-  xfce4-session-logout.desktop     # "Log Out": autologin logs straight back in; the panel's
-                                   # actions button (shut down, restart) stays
-  xfce-workspaces-settings.desktop # "Workspaces": all its settings are locked (xfwm4.xml)
-  thunar-bulk-rename.desktop       # "Bulk Rename": Thunar's renamer for many files at once
-  xfce4-color-settings.desktop     # "Color Profiles": monitor/printer ICC profiles (colord)
-  xfce4-accessibility-settings.desktop # "Accessibility": sticky/slow keys, mouse emulation
-  xfce4-mime-settings.desktop      # "Default Applications": the image's choices win
-                                   # anyway (~/.config/xfce4/helpers.rc and
-                                   # xfce-mimeapps.list, enforced)
+  mate-about-me.desktop          # "About Me": the user's name, photo and password;
+                                 # the kiosk user's are the image's (user.sh)
+  mate-at-properties.desktop     # "Assistive Technologies": screen reader, magnifier
+  mate-default-applications-properties.desktop
+                                 # "Preferred Applications": the image's choices win
+                                 # anyway (mate-mimeapps.list, and the terminal:
+                                 # apps/ghostty)
 )
 
 autostart=(
