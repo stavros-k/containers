@@ -1,0 +1,8 @@
+# The desktop's layout, put back at every boot (build/configure/enforce.sh):
+# icons kept on the grid and locked, so the automatic layout (in name order,
+# rootfs/usr/lib/tmpfiles.d/kiosk-desktop-shortcuts.conf) stays as it is.
+# Caja keeps these here rather than in dconf ("Keep Aligned" and "Lock Icons
+# Position" in the desktop's menu).
+[directory]
+caja-icon-view-keep-aligned=true
+caja-icon-view-lock-icons-position=true
