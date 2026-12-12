@@ -15,6 +15,8 @@ dnf_excludes=(
                            # for its login screen, which autologin skips, and off
                            # there unless configured (InputMethod=)
   fortune-mod              # sayings for mate-panel's "Fish" applet, which isn't used
+  blueman-caja             # "Send via Bluetooth" in the file manager (comes on its own
+                           # with caja + blueman), and the Python plugin host it needs
   ibus                     # input methods for CJK and similar scripts (~150 MB)
   localsearch              # file indexer (Tracker "File System Miner"): crawls the disk
                            # in the background for desktop search, which nothing here
