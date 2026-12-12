@@ -31,6 +31,10 @@ hide=(
                                  # "Preferred Applications": the image's choices win
                                  # anyway (mate-mimeapps.list, and the terminal:
                                  # apps/ghostty)
+  mate-font-viewer.desktop       # "Font Viewer" (mate-control-center): previews a
+                                 # font file, nothing a kiosk needs
+  conky.desktop                  # Conky's own launcher: would start a second, default
+                                 # Conky; ours starts at login (apps/conky)
 )
 
 autostart=(
