@@ -11,7 +11,9 @@
   New settings go in with unlocked="root" too.
   Left out on purpose, so each machine can adjust them for its screen:
   Xft/DPI, Gtk/FontName and Gtk/MonospaceFontName (font and size), and
-  Gdk/WindowScalingFactor (scaling).
+  Gdk/WindowScalingFactor (scaling). Also left out: Gtk/DecorationLayout:
+  xfsettingsd writes it itself at every login, from xfwm4's button_layout (set
+  that in xfwm4.xml instead), and a lock here makes that write fail.
   Keys: https://www.freedesktop.org/wiki/Specifications/XSettingsRegistry
 -->
 
@@ -44,7 +46,6 @@
     <property name="MenuBarAccel" type="string" value="F10" unlocked="root"/>
     <property name="CursorThemeName" type="string" value="" unlocked="root"/>
     <property name="CursorThemeSize" type="int" value="0" unlocked="root"/>
-    <property name="DecorationLayout" type="string" value="menu:minimize,maximize,close" unlocked="root"/>
     <property name="DialogsUseHeader" type="bool" value="false" unlocked="root"/>
     <property name="TitlebarMiddleClick" type="string" value="lower" unlocked="root"/>
   </property>
