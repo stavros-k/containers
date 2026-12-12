@@ -1,0 +1,14 @@
+#!/bin/sh
+# Remove the image's shortcuts from the kiosk user's desktop: the files marked
+# user.kiosk.shortcut=1 when they were copied there (desktop_shortcut,
+# build/lib/shortcuts.sh). Anything else there, a game's launcher or a saved
+# file, has no mark and stays. Run at boot by kiosk-desktop-shortcuts.service.
+set -eu
+
+for f in /var/home/kiosk/Desktop/*.desktop; do
+  [ -f "$f" ] || continue
+  mark=$(getfattr --only-values --absolute-names -n user.kiosk.shortcut "$f" 2>/dev/null || true)
+  if [ "$mark" = 1 ]; then
+    rm -f -- "$f"
+  fi
+done

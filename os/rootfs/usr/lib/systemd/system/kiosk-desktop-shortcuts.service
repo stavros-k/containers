@@ -1,0 +1,17 @@
+# Removes the image's desktop shortcuts at every boot, just before
+# systemd-tmpfiles-setup copies the current ones back (desktop_shortcut,
+# build/lib/shortcuts.sh): so an app dropped from the image loses its shortcut.
+# The steps: /usr/libexec/kiosk/desktop-shortcuts-clean.
+[Unit]
+Description=Remove the image's desktop shortcuts before they're copied back
+DefaultDependencies=no
+After=local-fs.target
+Before=systemd-tmpfiles-setup.service shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/kiosk/desktop-shortcuts-clean
+
+[Install]
+WantedBy=sysinit.target

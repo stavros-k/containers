@@ -37,6 +37,8 @@ system_units=(
   SRStreamer.service                 # Splashtop Streamer
   splashtop-deploy.service           # registers it, once (a no-op without a deploy code)
   greenboot-healthcheck.service      # boot checks, and the update rollback trigger
+  kiosk-desktop-shortcuts.service    # clears the image's desktop shortcuts before they're
+                                     # copied back (build/lib/shortcuts.sh)
 )
 enable_in_usr system "${system_units[@]}"
 
