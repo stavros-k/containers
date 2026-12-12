@@ -97,6 +97,13 @@ RUN \
   --mount=type=bind,source=apps/ipscan,target=/tmp/app \
   TMPDIR=/var/tmp/build bash /build/lib/app.sh
 
+# Keyring
+RUN \
+  --mount=type=tmpfs,target=/var/tmp/build \
+  --mount=type=bind,source=build/lib,target=/build/lib \
+  --mount=type=bind,source=apps/keyring,target=/tmp/app \
+  TMPDIR=/var/tmp/build bash /build/lib/app.sh
+
 # Chromium
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
