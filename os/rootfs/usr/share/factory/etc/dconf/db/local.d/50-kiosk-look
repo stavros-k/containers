@@ -3,10 +3,11 @@
 # `gsettings list-recursively org.mate.interface` (and org.mate.Marco.general,
 # org.mate.background).
 # Every key in these files (/etc/dconf/db/local.d/50-kiosk-*) is locked, by
-# its line in locks/ (same file name): the image's value always wins, and the
-# settings dialogs grey it out, so changes here reach every machine with the
-# next update. New keys get a lock line too. Settings not listed stay editable
-# per machine. Compiled at build time (build/configure/dconf.sh).
+# its line in locks/ (same file name): the image's value always wins (a
+# settings dialog's change to it does nothing), so changes here reach every
+# machine with the next update. New keys get a lock line too. Settings not
+# listed stay editable per machine. Compiled at build time
+# (build/configure/dconf.sh).
 # Left out on purpose, so each machine can adjust them for its screen: font and
 # size, DPI and the rest of font rendering (Appearance > Fonts), and scaling
 # (org.mate.interface window-scaling-factor).
@@ -18,7 +19,7 @@ icon-theme='Adwaita'
 [org/mate/marco/general]
 theme='BlackMATE'
 
-# One picture for all monitors. Fedora's default wallpaper, which the cube
-# stage points at ours (apps/cube-wallpaper).
+# One picture for all monitors: a file the branding stage puts there
+# (apps/cube-wallpaper); without it, a plain colour.
 [org/mate/desktop/background]
-picture-filename='/usr/share/backgrounds/images/default.jxl'
+picture-filename='/usr/share/backgrounds/desktop.png'

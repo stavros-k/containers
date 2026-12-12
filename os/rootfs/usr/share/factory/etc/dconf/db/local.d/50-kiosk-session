@@ -1,14 +1,14 @@
 # What the session offers (org.mate.lockdown). Locked, like every key here
-# (see 50-kiosk-look). Each one hides the entries in the menu, the panel and
-# the shutdown dialog:
+# (see 50-kiosk-look). Each one hides its entries in the menu:
 #   lock screen   no screen locker is installed, and a fresh install's kiosk
 #                 user has no password to unlock with
-#   log out       autologin signs it straight back in (sddm.conf.d/kiosk.conf)
 #   switch user   there's only the kiosk user
-# Restart and Shut down stay (the panel's button, 50-kiosk-panel); the sleep
-# modes don't show, they're off (sleep.conf.d/50-kiosk-no-sleep.conf).
+# Log out stays: disable-log-out would also disable the panel's Shut down
+# button (mate-panel ties them together). With autologin it only restarts
+# the session (sddm.conf.d/kiosk.conf). Restart and Shut down: the panel's
+# button (50-kiosk-panel); the sleep modes don't show, they're off
+# (sleep.conf.d/50-kiosk-no-sleep.conf).
 
 [org/mate/desktop/lockdown]
 disable-lock-screen=true
-disable-log-out=true
 disable-user-switching=true

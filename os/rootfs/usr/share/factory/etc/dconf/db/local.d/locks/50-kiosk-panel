@@ -1,6 +1,6 @@
 # Locks each key in ../50-kiosk-panel, one per line (dconf doesn't lock a
-# whole folder): the image's value always wins, and settings dialogs grey it
-# out. A key added there gets its line here.
+# whole folder): the image's value always wins, and settings dialogs can't
+# change it. A key added there gets its line here.
 /org/mate/panel/general/locked-down
 /org/mate/panel/general/toplevel-id-list
 /org/mate/panel/general/object-id-list
@@ -11,6 +11,9 @@
 /org/mate/panel/objects/menu/toplevel-id
 /org/mate/panel/objects/menu/position
 /org/mate/panel/objects/menu/locked
+/org/mate/panel/objects/menu/use-custom-icon
+/org/mate/panel/objects/menu/custom-icon
+/org/mate/panel/objects/menu/has-arrow
 /org/mate/panel/objects/windows/object-type
 /org/mate/panel/objects/windows/applet-iid
 /org/mate/panel/objects/windows/toplevel-id

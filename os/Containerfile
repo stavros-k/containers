@@ -204,14 +204,15 @@ RUN \
   --mount=type=bind,source=build/configure/var.sh,target=/tmp/var.sh \
   bash /tmp/var.sh
 
-# Cube branding, shared by both images: the wallpaper (and later other media),
-# on the neutral base.
+# Cube branding, shared by both images: the wallpaper and menu logo (and later
+# other media), on the neutral base.
 FROM base AS cube
 
 # Its name (see the base stage), if this stage is ever booted as is.
 RUN echo 'cube-base-????????' >/etc/hostname
 
-# Cube wallpaper
+# Cube wallpaper and menu logo: files only, at the paths the desktop's
+# settings name (rootfs/…/dconf/db/local.d/).
 RUN \
   --mount=type=tmpfs,target=/var/tmp/build \
   --mount=type=bind,source=build/lib,target=/build/lib \

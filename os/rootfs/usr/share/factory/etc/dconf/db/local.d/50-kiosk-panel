@@ -22,11 +22,17 @@ orientation='bottom'
 expand=true
 size=34
 
+# Its button shows the brand's logo: a file the branding stage puts there
+# (apps/cube-wallpaper); without it, MATE's own icon. No arrow on it (default
+# shown).
 [org/mate/panel/objects/menu]
 object-type='menu'
 toplevel-id='bottom'
 position=0
 locked=true
+use-custom-icon=true
+custom-icon='/usr/share/pixmaps/kiosk-menu.svg'
+has-arrow=false
 
 [org/mate/panel/objects/windows]
 object-type='applet'
