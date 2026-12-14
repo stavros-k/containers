@@ -1,0 +1,23 @@
+{
+  "Settings": {
+    "theme": "dark",
+    "highlightTopicUpdates": true
+  },
+  "ConnectionManager_connections": {
+    "store-server": {
+      "configVersion": 1,
+      "type": "mqtt",
+      "id": "store-server",
+      "name": "Store server",
+      "protocol": "mqtt",
+      "host": "192.168.12.150",
+      "port": 1883,
+      "encryption": false,
+      "certValidation": true,
+      "subscriptions": [
+        { "topic": "#", "qos": 0 },
+        { "topic": "$SYS/#", "qos": 0 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MQTT Explorer
+Comment=Browse an MQTT broker's topics and their message history
+Exec=mqtt-explorer %U
+Icon=mqtt-explorer
+Terminal=false
+Categories=Development;Network;
+StartupWMClass=MQTT Explorer
