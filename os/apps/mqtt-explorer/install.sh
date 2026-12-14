@@ -24,7 +24,7 @@ source /build/lib/shortcuts.sh
 # newer 0.4.0 beta, then 0.4.0 itself), but not ones of a later version
 # (0.4.1-beta, 0.5.0-beta): those are a bump by hand.
 # renovate: datasource=github-releases depName=thomasnordquist/MQTT-Explorer
-version=0.4.0-beta.6
+version=0.4.0-beta4
 
 cd "$(mktemp -d)"
 curl -fsSL -o mqtt-explorer.deb "https://github.com/thomasnordquist/MQTT-Explorer/releases/download/v${version}/MQTT-Explorer_${version}_amd64.deb"
