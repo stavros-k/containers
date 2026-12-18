@@ -1,4 +1,4 @@
-FROM nextcloud:35.0.4-fpm@sha256:d1ada84cf18e90299a770e18188d25f73803167f02fc6d4ee7aa1d4bfeba242f
+FROM nextcloud:35.0.4-fpm@sha256:fdde04203ecba97ea23fd1bd09a1f4630a921ce4628d839a37de75d93dc59300
 
 # Add SURY PHP repository to get c-client library (libc-client-dev)
 # The c-client library is no longer available in Debian Trixie
