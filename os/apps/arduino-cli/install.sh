@@ -7,7 +7,7 @@ set -euxo pipefail
 source /build/lib/install.sh
 
 # renovate: datasource=github-releases depName=arduino/arduino-cli
-version=1.6.0
+version=1.6.1
 
 cd "$(mktemp -d)"
 curl -fsSL -o arduino-cli.tar.gz "https://github.com/arduino/arduino-cli/releases/download/v${version}/arduino-cli_${version}_Linux_64bit.tar.gz"
