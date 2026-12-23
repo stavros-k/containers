@@ -10,7 +10,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-registry=registry.it-escape.gr/fedora-custom
+# Pushes go through the registry's own port (no upload timeout; see the
+# registry's compose file). Machines pull the same images through 443.
+registry=registry.it-escape.gr:61500/fedora-custom
 
 case "${1:-}" in
   kiosk | server) targets=("$1") ;;

@@ -22,6 +22,7 @@ RUN echo 'base-????????' >/etc/hostname
 # shared install/cleanup and the packages kept out of every step.
 RUN \
   --mount=type=bind,source=build/packages/drivers.sh,target=/tmp/drivers.sh \
+  --mount=type=bind,source=build/packages/rpmfusion-nonfree.repo,target=/tmp/rpmfusion-nonfree.repo \
   --mount=type=bind,source=build/lib/dnf.sh,target=/build/lib/dnf.sh \
   bash /tmp/drivers.sh
 
