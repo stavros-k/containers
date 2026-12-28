@@ -4,7 +4,7 @@
 # Built with ./build-image.sh kiosk|server|all [--push], which also sets the
 # version labels (see the cube stage).
 # Each target ends with bootc's lint, so it checks what that image ships.
-FROM quay.io/fedora/fedora-bootc:45 AS base
+FROM quay.io/fedora/fedora-bootc:46 AS base
 
 # The machine's name: systemd fills each ? with a hex digit from the
 # machine-id, a fixed name per machine (e.g. kiosk-3d9f5e0e). The RMM may
