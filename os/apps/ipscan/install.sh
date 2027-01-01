@@ -9,7 +9,7 @@ source /build/lib/dnf.sh
 source /build/lib/shortcuts.sh
 
 # renovate: datasource=github-releases depName=angryip/ipscan
-version=3.12.2
+version=3.12.3
 
 dnf_install "https://github.com/angryip/ipscan/releases/download/${version}/ipscan-${version}-1.x86_64.rpm"
 desktop_shortcut /usr/share/applications/net.azib.ipscan.desktop
